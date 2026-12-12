@@ -1,1 +1,0 @@
-ALTER TABLE "companies" ADD COLUMN "markt" boolean DEFAULT false NOT NULL;

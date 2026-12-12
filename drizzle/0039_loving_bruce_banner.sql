@@ -1,1 +1,0 @@
-ALTER TABLE "companies" ALTER COLUMN "primary_color" SET DEFAULT '#1f9d55';

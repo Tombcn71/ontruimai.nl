@@ -1,1 +1,0 @@
-ALTER TABLE "leads" ADD COLUMN "source" text DEFAULT 'onsite' NOT NULL;

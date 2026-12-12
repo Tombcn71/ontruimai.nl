@@ -1,1 +1,0 @@
-ALTER TABLE "companies" ADD COLUMN "price_factor" numeric(4, 2) DEFAULT '1.00' NOT NULL;
