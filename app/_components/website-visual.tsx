@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Camera, ImageIcon, MousePointer2, Sparkles, Trash2, X } from "lucide-react";
+import { ArrowLeft, Camera, ImageIcon, Pointer, Sparkles, Trash2, X } from "lucide-react";
 
 // Tijdlijn in stappen van 100 ms: pijl verschijnt, gaat naar de knop, klikt,
 // het venster staat open, sluit weer.
@@ -86,10 +86,10 @@ export function WebsiteVisual() {
             >
               <span className="block text-xs font-semibold">Gratis AI-prijsindicatie</span>
             </span>
-            {/* Muispijl: staat al op de site, zwerft even en gaat dan naar de knop */}
-            <MousePointer2
+            {/* Vinger: staat al op de site, zwerft even en gaat dan naar de knop */}
+            <Pointer
               aria-hidden="true"
-              className="absolute top-1/2 left-2/3 size-6 fill-white text-slate-900 drop-shadow transition-transform duration-900 ease-in-out"
+              className="absolute top-1/2 left-2/3 size-7 fill-white text-slate-900 drop-shadow-md transition-transform duration-900 ease-in-out"
               style={{ transform: pointer }}
             />
           </span>
@@ -115,7 +115,7 @@ export function WebsiteVisual() {
                 </span>
               </div>
               <p className="mt-4 text-center text-base font-bold">
-                <span className="text-brand-600">Scan</span> je ruimtes
+                <span className="text-brand-600">Scan</span> je woning
               </p>
               <p className="mx-auto mt-1 max-w-[13rem] text-center text-[10px] leading-snug text-slate-500">
                 Maak foto&apos;s terwijl je door je huis loopt, of kies bestaande foto&apos;s uit je gallerij.
