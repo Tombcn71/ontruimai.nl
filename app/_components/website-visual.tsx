@@ -131,7 +131,7 @@ export function WebsiteVisual() {
               </div>
               <p className="mt-2 text-[8px] text-slate-500">0 / 14 foto&apos;s</p>
               <span className="mt-auto flex items-center justify-center gap-1 rounded-full bg-brand-600 py-2 text-[11px] font-semibold text-white">
-                <Sparkles className="size-3" /> Start AI-analyse
+                <Sparkles className="size-3" /> Start AI-prijs
               </span>
             </div>
           </div>

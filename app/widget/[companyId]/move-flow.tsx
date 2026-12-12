@@ -2282,7 +2282,7 @@ export function MoveFlow({
 
   const nextLabel =
     step === 0
-      ? "Start AI-analyse"
+      ? "Start AI-prijs"
       : step === 1
         ? "Bevestigen"
         : marktKeuze && fase === "detail"
