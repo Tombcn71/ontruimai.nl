@@ -6,7 +6,7 @@ import { WebsiteVisual } from "@/app/_components/website-visual";
 
 const STAPPEN = [
   { Icon: SlidersHorizontal, titel: "Stel je prijs in", tekst: "De gemiddelde prijzen van Nederland staan al klaar. Schuif naar onder of boven het gemiddelde." },
-  { Icon: Code2, titel: "Plak één regel code", tekst: "Op je eigen website komt een knop. Het duurt een paar minuten." },
+  { Icon: Code2, titel: "Wij zetten de knop op je website", tekst: "In 5 minuten staat er een knop op je eigen site." },
   { Icon: Camera, titel: "Je klant maakt foto's", tekst: "De AI telt de inboedel en geeft direct een prijsindicatie. Jij belt terug als het serieus is." },
 ];
 
@@ -31,8 +31,8 @@ export default function HomePage() {
                 AI-prijsindicatie op <span className="text-primary">je website.</span>
               </h1>
               <p className="mt-6 text-lg text-muted-foreground">
-                Je klanten krijgen in 5 minuten een prijsindicatie voor de ontruiming. Jouw offerteproces wordt sneller,
-                en je kunt nog gewoon langskomen.
+                Je klanten krijgen in 5 minuten een prijs voor de ontruiming. En wij zetten er in 5 minuten een knop voor
+                op je website. Je kunt nog gewoon langskomen.
               </p>
               <Link
                 href="/registreren"
@@ -40,7 +40,7 @@ export default function HomePage() {
               >
                 Probeer gratis
               </Link>
-              <p className="mt-3 text-sm text-muted-foreground">Met één regel code in 5 minuten klaar</p>
+              <p className="mt-3 text-base font-medium text-foreground">In 5 minuten staat er een knop op je website</p>
             </div>
             <WebsiteVisual />
           </div>
