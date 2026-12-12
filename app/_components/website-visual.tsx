@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Bath, Bed, Briefcase, Pointer, Sofa, Sparkles, Table, Trash2, Utensils, X } from "lucide-react";
+import { ArrowLeft, Bath, Bed, Briefcase, Phone, Pointer, Sofa, Sparkles, Table, Trash2, Utensils, X } from "lucide-react";
 
 // Tijdlijn in stappen van 100 ms: pijl verschijnt, gaat naar de knop, klikt,
 // het venster staat open, sluit weer.
@@ -86,8 +86,8 @@ export function WebsiteVisual() {
             >
               <span className="block text-xs font-semibold">Gratis AI-prijsindicatie</span>
             </span>
-            <span className="mt-2 block text-[11px] font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.7)] sm:text-xs">
-              Liever direct bellen? 06 12 34 56 78
+            <span className="mt-1.5 flex items-center gap-1 pl-1 text-[10px] font-medium text-white/85 [text-shadow:0_1px_3px_rgba(0,0,0,0.5)]">
+              <Phone className="size-2.5" /> Liever bellen? 06 12 34 56 78
             </span>
             {/* Vinger: staat al op de site, zwerft even en gaat dan naar de knop */}
             <Pointer
