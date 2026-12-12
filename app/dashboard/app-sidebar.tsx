@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Building2,
   Calculator,
+  CreditCard,
   Inbox,
   LayoutDashboard,
   Users,
@@ -34,7 +35,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
     label: "Werk",
     items: [
       { href: "/dashboard", label: "Overzicht", icon: LayoutDashboard },
-      { href: "/dashboard/leads", label: "Boekingen", icon: Inbox },
+      { href: "/dashboard/leads", label: "Aanvragen", icon: Inbox },
     ],
   },
   {
@@ -47,6 +48,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
   {
     label: "Account",
     items: [
+      { href: "/dashboard/abonnement", label: "Abonnement", icon: CreditCard, adminOnly: true },
       { href: "/dashboard/team", label: "Team", icon: Users },
     ],
   },
@@ -54,11 +56,15 @@ const GROUPS: { label: string; items: Item[] }[] = [
 
 export function AppSidebar({
   admin,
-  inMarkt,
+  planLabel,
+  trialDaysLeft,
+  trialExpired,
 }: {
   admin: boolean;
-  /** Goedgekeurd door ontruimAI en zichtbaar in de prijsvergelijking. */
-  inMarkt: boolean;
+  planLabel: string;
+  /** Aantal dagen proef over; null als er geen proef loopt. */
+  trialDaysLeft: number | null;
+  trialExpired: boolean;
 }) {
   const pathname = usePathname();
   const { setOpenMobile } = useSidebar();
@@ -112,9 +118,14 @@ export function AppSidebar({
 
       <SidebarFooter className="group-data-[collapsible=icon]:hidden">
         <div className="flex items-center gap-2 rounded-md border bg-background px-3 py-2 text-xs">
-          {/* Marketplace: geen plan of proef, alleen of je in de vergelijking staat. */}
-          <span className={`size-2 rounded-full ${inMarkt ? "bg-brand-600" : "bg-amber-500"}`} />
-          <span className="text-muted-foreground">{inMarkt ? "In de vergelijking" : "Wacht op goedkeuring"}</span>
+          <span className={`size-2 rounded-full ${trialExpired ? "bg-red-500" : trialDaysLeft !== null ? "bg-amber-500" : "bg-brand-600"}`} />
+          <span className="text-muted-foreground">
+            {trialExpired
+              ? "Proef afgelopen"
+              : trialDaysLeft !== null
+                ? `Proef: nog ${trialDaysLeft} ${trialDaysLeft === 1 ? "dag" : "dagen"}`
+                : `Plan ${planLabel}`}
+          </span>
         </div>
       </SidebarFooter>
       <SidebarRail />
