@@ -5,9 +5,9 @@ import { isValidPhone } from "@/lib/phone";
 import { ensureDemoCompany, getCompanyById } from "@/lib/companies";
 import { hasAccess } from "@/lib/plans";
 import { isDemoCompany } from "@/lib/demo";
-import { bookingUrl, createLead } from "@/lib/leads";
+import { createLead } from "@/lib/leads";
 import { calculatePrice, clearanceTariffs, floorTypeRate, isRushDate } from "@/lib/pricing";
-import { sendQuoteEmails } from "@/lib/email";
+import { sendIndicationEmails } from "@/lib/email";
 import { approachKm } from "@/lib/route";
 import {
   CORS,
@@ -220,27 +220,14 @@ export async function POST(request: Request) {
   if (w.curtains) worksLines.push("Gordijnen verwijderen");
   if (w.packing) worksLines.push("Inpakservice");
 
-  const emailData = {
-    company,
-    customer: parsed.customer,
-    move: { type: "ontruiming" as const, fromAddress: parsed.details.address, distanceKm: 0 },
-    inventory,
-    photoUrls: parsed.photoUrls,
-    details: {
-      Woningtype: parsed.details.propertyType || "",
-      "Aantal kamers": parsed.details.roomCount ? String(parsed.details.roomCount) : "",
-      Etage: String(parsed.details.floor),
-      "Lift aanwezig": parsed.details.hasElevator ? "Ja" : "Nee",
-      "Bereikbaar voor de wagen": parsed.details.streetAccessible ? "Ja" : "Nee",
-      "Geschat aantal ritten": String(base.trips),
-      Werkzaamheden: worksLines.join(" · "),
-    },
-    totalVolumeM3: base.totalVolumeM3,
-    breakdown,
-    subtotalCents,
-    vatCents,
-    totalCents,
-    leadId: "demo",
+  const emailDetails = {
+    Woningtype: parsed.details.propertyType || "",
+    "Aantal kamers": parsed.details.roomCount ? String(parsed.details.roomCount) : "",
+    Etage: String(parsed.details.floor),
+    "Lift aanwezig": parsed.details.hasElevator ? "Ja" : "Nee",
+    "Bereikbaar voor de wagen": parsed.details.streetAccessible ? "Ja" : "Nee",
+    "Geschat aantal ritten": String(base.trips),
+    Werkzaamheden: worksLines.join(" · "),
   };
 
   if (demo) {
@@ -277,13 +264,23 @@ export async function POST(request: Request) {
   // Bij 80% en 100% van de scans: mail aan de verhuizer (en ontruimAI). Niet fataal.
   await notifyScanUsage(company).catch(() => {});
 
-  // Proef verlopen zonder betaling: de klant krijgt z'n offerte, het bedrijf
-  // krijgt de lead pas te zien na het activeren van een plan.
-  const acceptUrl = bookingUrl(lead);
-  const emailResult = await sendQuoteEmails(
-    { ...emailData, leadId: lead.id, acceptUrl },
+  // Proef verlopen zonder betaling: de klant krijgt z'n indicatie, het bedrijf
+  // krijgt de aanvraag pas te zien na het activeren van een plan.
+  const emailResult = await sendIndicationEmails(
+    {
+      company,
+      customer: parsed.customer,
+      address: parsed.details.address || null,
+      moveDate: parsed.details.moveDate || null,
+      inventory,
+      totalVolumeM3: base.totalVolumeM3,
+      totalCents,
+      leadId: lead.id,
+      photoUrls: parsed.photoUrls,
+      details: emailDetails,
+    },
     { customerOnly: !hasAccess(company) },
   );
 
-  return json({ ...responseBody, emailSent: emailResult.sent, acceptUrl });
+  return json({ ...responseBody, emailSent: emailResult.sent });
 }
