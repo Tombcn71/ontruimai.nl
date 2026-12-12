@@ -84,7 +84,9 @@ export function WebsiteVisual() {
                 clicking ? "scale-95 ring-4 ring-white/40" : ""
               }`}
             >
-              <span className="block text-xs font-semibold">Gratis AI-prijsindicatie</span>
+              <span className="flex items-center justify-center gap-1 text-xs font-semibold">
+                <Sparkles className="size-3" /> Gratis AI-prijsindicatie
+              </span>
             </span>
 
             {/* Vinger: staat al op de site, zwerft even en gaat dan naar de knop */}
