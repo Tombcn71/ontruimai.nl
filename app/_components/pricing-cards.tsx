@@ -29,27 +29,16 @@ type Feature = {
   scanInfo?: boolean;
 };
 
-/**
- * Volledige lijst in elke kaart, in dezelfde volgorde: eerst de verschillen
- * (gebruikers, scans, in blauw), dan wat in elk pakket zit. Zo lijnen de kaarten uit.
- */
+/** Zelfde lijst in elk pakket; het enige verschil is het aantal scans per maand. */
 function planFeatures(plan: Plan): Feature[] {
-  const seats: Feature = {
-    text: `${plan.seats} ${plan.seats === 1 ? "gebruiker" : "gebruikers"}${plan.id === "pro" ? " om flexibel samen te werken" : ""}`,
-    highlight: true,
-  };
-  const scans: Feature = {
-    text: `${plan.scans === null ? "Onbeperkt" : plan.scans.toLocaleString("nl-NL")} inboedelscans per maand${plan.fairUse ? " (fair use)" : ""}`,
-    highlight: true,
-    scanInfo: true,
-  };
+  const scans: Feature =
+    {
+      text: `${plan.scans === null ? "Onbeperkt" : plan.scans.toLocaleString("nl-NL")} inboedelscans per maand${plan.fairUse ? " (fair use)" : ""}`,
+      highlight: true,
+      scanInfo: true,
+    };
   return [
-    seats,
     scans,
-    // Pro: genoeg scans om elke aanvraag van een offerteplatform je linkje te sturen.
-    ...(plan.id === "pro"
-      ? [{ text: "Genoeg voor al je aanvragen van offerteplatforms", highlight: true }]
-      : []),
     ...CHANNEL_FEATURES.map((text) => ({ text })),
     { text: "White-label: je eigen bedrijfsnaam en huisstijlkleur" },
     { text: "Tarieven volledig instelbaar: m³, km en toeslagen" },
@@ -207,9 +196,7 @@ export function PricingCards() {
           <ul className="mt-6 flex-1 space-y-3 text-sm text-muted-foreground">
             {[
               "Alles uit Pro",
-              `Meer dan ${PLANS.pro.seats} gebruikers`,
               `Meer dan ${PLANS.pro.scans?.toLocaleString("nl-NL")} inboedelscans per maand`,
-              "Een prijs die past bij wat je gebruikt",
             ].map((text) => (
               <li key={text} className="flex gap-2.5">
                 <CheckIcon />
