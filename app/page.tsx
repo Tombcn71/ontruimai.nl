@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Camera, Code2, SlidersHorizontal } from "lucide-react";
 import { Logo } from "@/app/_components/logo";
+import { GreenTheme } from "@/app/_components/green-theme";
+import { WebsiteVisual } from "@/app/_components/website-visual";
 
 const STAPPEN = [
   { Icon: SlidersHorizontal, titel: "Stel je prijs in", tekst: "De gemiddelde prijzen van Nederland staan al klaar. Schuif naar onder of boven het gemiddelde." },
@@ -11,6 +13,7 @@ const STAPPEN = [
 export default function HomePage() {
   return (
     <div className="flex min-h-full flex-col">
+      <GreenTheme />
       <header className="border-b">
         <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6">
           <Logo className="text-lg" />
@@ -22,21 +25,24 @@ export default function HomePage() {
 
       <main className="flex-1">
         <section className="bg-linear-to-b from-[#eff6ff] to-background">
-          <div className="mx-auto w-full max-w-3xl px-6 py-16 text-center sm:py-24">
-            <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
-              AI-prijsindicatie op <span className="text-primary">je website.</span>
-            </h1>
-            <p className="mt-6 text-lg text-muted-foreground">
-              Je klanten krijgen in 5 minuten een prijsindicatie voor de ontruiming. Jouw offerteproces wordt sneller,
-              en je kunt nog gewoon langskomen.
-            </p>
-            <Link
-              href="/registreren"
-              className="mt-8 inline-block rounded-xl bg-primary px-7 py-3.5 text-lg font-semibold text-primary-foreground transition hover:opacity-90"
-            >
-              Probeer gratis
-            </Link>
-            <p className="mt-3 text-sm text-muted-foreground">Met één regel code in 5 minuten klaar</p>
+          <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-6 py-14 sm:py-20 lg:grid-cols-2 lg:gap-16">
+            <div>
+              <h1 className="text-4xl font-bold tracking-tight sm:text-6xl">
+                AI-prijsindicatie op <span className="text-primary">je website.</span>
+              </h1>
+              <p className="mt-6 text-lg text-muted-foreground">
+                Je klanten krijgen in 5 minuten een prijsindicatie voor de ontruiming. Jouw offerteproces wordt sneller,
+                en je kunt nog gewoon langskomen.
+              </p>
+              <Link
+                href="/registreren"
+                className="mt-8 inline-block rounded-xl bg-primary px-7 py-3.5 text-lg font-semibold text-primary-foreground transition hover:opacity-90"
+              >
+                Probeer gratis
+              </Link>
+              <p className="mt-3 text-sm text-muted-foreground">Met één regel code in 5 minuten klaar</p>
+            </div>
+            <WebsiteVisual />
           </div>
         </section>
 
