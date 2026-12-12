@@ -31,8 +31,8 @@ export default function HomePage() {
                 AI-prijsindicatie op <span className="text-primary">je website.</span>
               </h1>
               <p className="mt-6 text-lg text-muted-foreground">
-                Je klanten krijgen in 5 minuten een prijs voor de ontruiming. En wij zetten er in 5 minuten een knop voor
-                op je website. Je kunt nog gewoon langskomen.
+                Je klanten krijgen in 5 minuten een prijs voor hun ontruiming. En wij zetten de knop in 5 minuten op je
+                website.
               </p>
               <Link
                 href="/registreren"
@@ -40,7 +40,6 @@ export default function HomePage() {
               >
                 Probeer gratis
               </Link>
-              <p className="mt-3 text-base font-medium text-foreground">In 5 minuten staat er een knop op je website</p>
             </div>
             <WebsiteVisual />
           </div>
