@@ -4,10 +4,7 @@ import { Logo } from "@/app/_components/logo";
 import { GreenTheme } from "@/app/_components/green-theme";
 import { WebsiteVisual } from "@/app/_components/website-visual";
 
-const PLATFORMS = [
-  "WordPress", "WooCommerce", "Wix", "Squarespace", "Shopify", "Webflow", "Jimdo", "Joomla",
-  "Drupal", "Framer", "Duda", "Webnode", "Weebly", "Magento", "Eigen gebouwde site",
-];
+const PLATFORMS = ["WordPress", "Wix", "Squarespace", "Shopify", "Webflow", "Jimdo"];
 
 const STAPPEN = [
   { Icon: SlidersHorizontal, titel: "Stel je prijs in", tekst: "De gemiddelde prijzen van Nederland staan al klaar. Schuif naar onder of boven het gemiddelde." },
