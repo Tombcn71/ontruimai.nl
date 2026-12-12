@@ -75,16 +75,17 @@ export function WebsiteVisual() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/voorbeeldwoningen/appartement/woonkamer.jpg" alt="Een woonkamer die ontruimd moet worden." className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-slate-900/75 via-slate-900/40 to-transparent" />
-        <div className="absolute top-14 left-5 max-w-[11rem] text-white sm:top-20 sm:max-w-[13rem]">
+        <div className="absolute top-14 left-5 max-w-[12rem] text-white sm:top-20 sm:max-w-[14rem]">
           <p className="text-lg leading-tight font-bold sm:text-xl">Woning ontruimen zonder zorgen</p>
           <p className="mt-1 text-xs text-white/80">Al 15 jaar jouw ontruimer in de regio.</p>
           <span className="relative mt-3 inline-block">
             <span
-              className={`inline-block rounded-full bg-brand-600 px-3.5 py-1.5 text-xs font-semibold shadow transition ${
+              className={`inline-block rounded-xl bg-brand-600 px-3.5 py-2 text-center shadow transition ${
                 clicking ? "scale-95 ring-4 ring-white/40" : ""
               }`}
             >
-              Prijsindicatie in 5 min
+              <span className="block text-xs font-semibold">Gratis AI-prijsindicatie</span>
+              <span className="block text-[9px] font-normal text-white/80">Binnen 5 minuten · bellen niet nodig</span>
             </span>
             {/* Muispijl: staat al op de site, zwerft even en gaat dan naar de knop */}
             <MousePointer2
