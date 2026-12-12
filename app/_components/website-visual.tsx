@@ -85,7 +85,6 @@ export function WebsiteVisual() {
               }`}
             >
               <span className="block text-xs font-semibold">Gratis AI-prijsindicatie</span>
-              <span className="block text-[9px] font-normal text-white/80">Binnen 5 minuten · bellen niet nodig</span>
             </span>
             {/* Muispijl: staat al op de site, zwerft even en gaat dan naar de knop */}
             <MousePointer2
