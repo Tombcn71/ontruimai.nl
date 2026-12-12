@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   Building2,
   Calculator,
-  Code2,
+  Globe,
   CreditCard,
   Inbox,
   LayoutDashboard,
@@ -42,7 +42,7 @@ const GROUPS: { label: string; items: Item[] }[] = [
   {
     label: "Instellen",
     items: [
-      { href: "/dashboard/embed", label: "Widget", icon: Code2, adminOnly: true },
+      { href: "/dashboard/embed", label: "Widget", icon: Globe },
       { href: "/dashboard/tarieven", label: "Tarieven", icon: Calculator, adminOnly: true },
       { href: "/dashboard/instellingen", label: "Bedrijf", icon: Building2, adminOnly: true },
     ],

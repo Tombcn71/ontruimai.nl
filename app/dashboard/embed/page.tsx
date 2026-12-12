@@ -1,32 +1,46 @@
 import type { Metadata } from "next";
 import { requireCompany } from "@/lib/current-company";
-import { ensureCompanySlug } from "@/lib/companies";
 import { appUrl } from "@/lib/app-url";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { PageHeader } from "../page-header";
 import { CopyBlock } from "./copy-block";
-import { SendLink } from "./send-link";
-import { linkMessage } from "./message";
 
-export const metadata: Metadata = { title: "Jouw linkje" };
+export const metadata: Metadata = { title: "Widget" };
 
-export default async function EmbedPage() {
+/** De widget als pop-up op de eigen website van de verhuizer (eenmalig instellen). */
+export default async function WidgetPage() {
   const company = await requireCompany();
-  // Kort deellinkje; zonder "www." voor de leesbaarheid.
-  const directLink = `${appUrl().replace("://www.", "://")}/offerte/${await ensureCompanySlug(company)}`;
+  const base = appUrl();
+  const loaderScript = `<script src="${base}/embed.js" async></script>`;
+  const popupLink = `${base}/widget/${company.id}?popup`;
 
   return (
     <div className="max-w-2xl">
       <PageHeader
-        title="Jouw linkje"
-        description="Stuur het naar elke aanvraag, ook van offerteplatforms."
+        title="Widget"
+        description="Laat bezoekers van je site zelf een offerte aanvragen. Eenmalig instellen."
       />
 
       <div className="space-y-4">
         <Card>
-          <CardContent className="space-y-4">
-            <CopyBlock code={directLink} />
-            <SendLink defaultMessage={linkMessage(directLink, company.name)} />
+          <CardHeader>
+            <CardTitle>1. Plak deze regel in de header of footer van je site</CardTitle>
+          </CardHeader>
+          <CardContent className="space-y-2">
+            <CopyBlock code={loaderScript} />
+            <p className="text-xs text-muted-foreground">
+              WordPress: plugin WPCode · Wix: Instellingen → Aangepaste code · Squarespace:
+              Code-injectie · Shopify: theme.liquid, vlak voor &lt;/head&gt;.
+            </p>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader>
+            <CardTitle>2. Zet deze link achter een knop op je site</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <CopyBlock code={popupLink} />
           </CardContent>
         </Card>
       </div>
