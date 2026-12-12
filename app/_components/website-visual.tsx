@@ -75,7 +75,7 @@ export function WebsiteVisual() {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src="/voorbeeldwoningen/appartement/woonkamer.jpg" alt="Een woonkamer die ontruimd moet worden." className="absolute inset-0 size-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-r from-slate-900/75 via-slate-900/40 to-transparent" />
-        <div className="absolute top-14 left-5 max-w-[12rem] text-white sm:top-20 sm:max-w-[14rem]">
+        <div className="absolute top-14 left-5 max-w-[13rem] text-white sm:top-20 sm:max-w-[15rem]">
           <p className="text-lg leading-tight font-bold sm:text-xl">Woning ontruimen zonder zorgen</p>
           <p className="mt-1 text-xs text-white/80">Al 15 jaar jouw ontruimer in de regio.</p>
           <span className="relative mt-3 inline-block">
@@ -86,10 +86,13 @@ export function WebsiteVisual() {
             >
               <span className="block text-xs font-semibold">Gratis AI-prijsindicatie</span>
             </span>
+            <span className="mt-2 block text-[11px] font-semibold text-white [text-shadow:0_1px_4px_rgba(0,0,0,0.7)] sm:text-xs">
+              Liever direct bellen? 06 12 34 56 78
+            </span>
             {/* Vinger: staat al op de site, zwerft even en gaat dan naar de knop */}
             <Pointer
               aria-hidden="true"
-              className="absolute top-1/2 left-2/3 size-7 fill-white text-slate-900 drop-shadow-md transition-transform duration-900 ease-in-out"
+              className="absolute top-4 left-2/3 size-7 fill-white text-slate-900 drop-shadow-md transition-transform duration-900 ease-in-out"
               style={{ transform: pointer }}
             />
           </span>
