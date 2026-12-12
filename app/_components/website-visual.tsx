@@ -102,11 +102,8 @@ export function WebsiteVisual() {
               <span className="absolute -top-2.5 -right-2.5 flex size-6 items-center justify-center rounded-full bg-slate-900 text-white shadow">
                 <X className="size-3.5" />
               </span>
-              <div className="flex items-center">
-                <ArrowLeft className="size-4 rounded-full text-slate-700" />
-                <span className="flex-1 pr-4 text-center text-[11px] font-bold">Jouw Ontruimbedrijf</span>
-              </div>
-              <div className="mt-2 flex items-center justify-between text-[9px] text-slate-500">
+              <ArrowLeft className="size-4 rounded-full text-slate-700" />
+              <div className="mt-3 flex items-center justify-between text-[9px] text-slate-500">
                 Stap 1 van 5
                 <span className="flex gap-1">
                   {[0, 1, 2, 3, 4].map((i) => (
@@ -114,10 +111,10 @@ export function WebsiteVisual() {
                   ))}
                 </span>
               </div>
-              <p className="mt-3 text-center text-sm leading-tight font-bold">
+              <p className="mt-6 text-center text-sm leading-tight font-bold">
                 Maak foto&apos;s van elke <span className="text-brand-600">ruimte</span>
               </p>
-              <div className="mt-2.5 grid grid-cols-3 gap-1.5">
+              <div className="mt-4 grid grid-cols-3 gap-2">
                 {[
                   { Icon: Sofa, label: "Woonkamer" },
                   { Icon: Utensils, label: "Keuken" },
