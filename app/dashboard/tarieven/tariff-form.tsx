@@ -41,7 +41,7 @@ export function PriceLevel({
       </CardHeader>
       <CardContent className="space-y-3">
         <p className="text-sm text-muted-foreground">
-          We hebben de gemiddelde verhuisprijzen in Nederland al voor je ingevuld. Wil je onder of boven het gemiddelde zitten? Zet de schuif en al je prijzen gaan in één keer mee. Reken je één onderdeel anders, bijvoorbeeld je uurtarief? Pas het hieronder aan bij &ldquo;Jouw prijzen per onderdeel&rdquo;.
+          We hebben de gemiddelde ontruimingsprijzen in Nederland al voor je ingevuld. Wil je onder of boven het gemiddelde zitten? Zet de schuif en al je prijzen gaan in één keer mee. Reken je één onderdeel anders, bijvoorbeeld je uurtarief? Pas het hieronder aan bij &ldquo;Jouw prijzen per onderdeel&rdquo;.
         </p>
         <p className="text-3xl font-bold">
           {pct === 0 ? "Gemiddelde prijs in Nederland" : pct < 0 ? `${-pct}% onder het gemiddelde` : `${pct}% boven het gemiddelde`}

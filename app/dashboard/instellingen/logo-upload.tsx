@@ -31,7 +31,7 @@ export function LogoUpload({ companyId, logoUrl }: { companyId: string; logoUrl:
     <Card id="logo" tabIndex={-1} className="mb-4">
       <CardHeader>
         <CardTitle>Logo</CardTitle>
-        <CardDescription>Dit zien klanten als ze een verhuizer kiezen.</CardDescription>
+        <CardDescription>Dit zien klanten bij hun prijsindicatie.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-wrap items-center gap-4">
         {logoUrl && (

@@ -193,7 +193,7 @@ export default async function SubscriptionPage({
                         ? "Onbeperkt inboedelscans"
                         : `${p.scans.toLocaleString("nl-NL")} inboedelscans per maand${p.fairUse ? " (fair use)" : ""}`,
                       ...CHANNEL_FEATURES,
-                      "Verhuizen én ontruimen",
+                      "Ontruimen",
                     ].map((f) => (
                       <li key={f} className="flex gap-2">
                         <Check className="mt-0.5 size-4 shrink-0 text-primary" />

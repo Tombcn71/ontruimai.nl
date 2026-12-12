@@ -79,7 +79,7 @@ export default async function LeadDetailPage({
     ...(roomCount ? ([["Aantal kamers", String(roomCount)]] as Array<[string, string]>) : []),
     ["Lift aanwezig", yesNo(hasElevator)],
     ["Bereikbaar voor de wagen", yesNo(streetAccessible)],
-    [markt ? "Verhuisdatum" : "Voorkeursdatum", formatDate(lead.moveDate)],
+    ["Voorkeursdatum", formatDate(lead.moveDate)],
     ...(isClearance ? [] : ([["Afstand", `${Math.round(Number(lead.distanceKm))} km`]] as Array<[string, string]>)),
     ["Totaal volume", `${Number(lead.totalVolumeM3).toFixed(1)} m³`],
     [markt ? "Geboekt op" : "Aangevraagd op", formatDateTime(lead.createdAt)],
@@ -186,7 +186,7 @@ export default async function LeadDetailPage({
         <Card className="mb-4">
           <CardHeader>
             <CardTitle>Planning</CardTitle>
-            <CardDescription>Wat je moet inplannen voor deze verhuizing.</CardDescription>
+            <CardDescription>Wat je moet inplannen voor deze ontruiming.</CardDescription>
           </CardHeader>
           <CardContent>
             <dl className="grid gap-4 sm:grid-cols-4">

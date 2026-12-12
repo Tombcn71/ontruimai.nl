@@ -5,7 +5,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "ontruimAI",
     short_name: "ontruimAI",
-    description: "AI-offertes voor verhuizers: scannen, aanvragen en offertes.",
+    description: "AI-prijsindicaties voor ontruimers.",
     id: "/dashboard",
     start_url: "/dashboard",
     scope: "/",
