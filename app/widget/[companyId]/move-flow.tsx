@@ -51,6 +51,7 @@ type CompanyPublic = {
   name: string;
   logoUrl: string | null;
   primaryColor: string;
+  phone?: string | null;
 };
 
 // Test je tarieven: de AI-analyse van een voorbeeldwoning onthouden (alleen in
@@ -2035,234 +2036,56 @@ export function MoveFlow({
     </div>
   );
 
-  // --- Stap 4: resultaat ---
-  const resultaatBody = result && (
-    <div className="space-y-5">
-      <div className={`rounded-2xl p-5 text-white ${fillClass}`} style={fillStyle}>
-        <p className="text-sm opacity-90">Je offerte-indicatie</p>
-        <p className="mt-1 text-3xl font-bold tabular-nums">{fmt(result.totalCents)}</p>
-        <p className="mt-1 text-sm opacity-90">incl. btw · {m3(result.totalVolumeM3, 1)} m³ inboedel</p>
-      </div>
-
-      {demo && (
-        <div className="rounded-xl bg-slate-50 px-4 py-3">
-          <p className="flex gap-2 text-xs text-slate-600">
-            <Info className="mt-px size-4 shrink-0 text-slate-400" />
-            <span>
-              Dit zijn voorbeeldtarieven van een gemiddelde verhuizer. In ontruimAI rekent alles met
-              jouw eigen tarieven.
-            </span>
+  // --- Stap 4: resultaat: een prijsindicatie (bereik), geen offerte ---
+  const resultaatBody = result && (() => {
+    const rond = (cents: number) => Math.round(cents / 100 / 10) * 10 * 100;
+    const van = rond(result.totalCents * 0.9);
+    const tot = Math.max(rond(result.totalCents * 1.1), van + 1000);
+    return (
+      <div className="space-y-5">
+        <div className={`rounded-2xl p-5 text-white ${fillClass}`} style={fillStyle}>
+          <p className="text-sm opacity-90">Je prijsindicatie</p>
+          <p className="mt-1 text-3xl font-bold tabular-nums">
+            {fmt(van)} – {fmt(tot)}
           </p>
+          <p className="mt-1 text-sm opacity-90">incl. btw · ongeveer {m3(result.totalVolumeM3, 0)} m³ inboedel</p>
         </div>
-      )}
 
-      <div>
-        <h3 className="mb-2 text-sm font-semibold">Prijsopbouw</h3>
-        <ul className="divide-y divide-slate-100 text-sm">
-          {result.breakdown.map((l, i) => (
-            <li key={i} className="flex items-start justify-between gap-4 py-2">
-              <span className="min-w-0 text-slate-700">
-                {l.label}
-                {/* Uitleg alleen voor de verhuizer (demo / Test je tarieven / zelf scannen). */}
-                {l.detail && (demo || preview || onspot) && (
-                  <span className="mt-0.5 block text-xs leading-snug text-slate-500">{l.detail}</span>
-                )}
-              </span>
-              <span className="shrink-0 tabular-nums text-slate-900">{fmt(l.amountCents)}</span>
-            </li>
-          ))}
-          <li className="flex justify-between gap-4 py-2 text-slate-600">
-            <span>Btw</span>
-            <span className="tabular-nums">{fmt(result.vatCents)}</span>
-          </li>
-        </ul>
-        <div className="mt-1 flex justify-between gap-4 border-t-2 border-slate-900 pt-2 text-base font-bold">
-          <span>Totaal</span>
-          <span className="tabular-nums">{fmt(result.totalCents)}</span>
-        </div>
-      </div>
-
-      {result.acceptUrl && (
-        // Boeken op het warmste moment: direct na de prijs. Opent de bevestigingspagina
-        // in een nieuw tabblad (de widget kan in een pop-up/iframe draaien).
-        <div className="rounded-xl border border-slate-200 p-4 text-center">
-          <p className="text-sm font-semibold">
-            {onspot ? "Gaat de klant akkoord?" : "Klopt het en wil je doorgaan?"}
+        {preview && (
+          <p className="rounded-xl bg-slate-50 px-4 py-3 text-xs text-slate-600">
+            Dit was een test. Er is niets opgeslagen of verstuurd.
           </p>
-          <a
-            href={result.acceptUrl}
-            target="_blank"
-            rel="noopener"
-            className={`mt-3 inline-block rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md ${ACCENT_BG}`}
-          >
-            {onspot ? "Boeking vastleggen" : `Ja, ik wil deze ${isClearance ? "ontruiming" : "verhuizing"} boeken`}
-          </a>
-          <p className="mt-2 text-xs text-slate-600">
-            {company.name} bevestigt daarna de details.
+        )}
+
+        <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
+          <p className="flex items-center justify-center gap-1.5 text-sm font-semibold">
+            {!preview && <CircleCheck className="size-4 text-emerald-600" />}
+            {preview ? "Dit was een test" : "Je aanvraag is ontvangen"}
           </p>
-        </div>
-      )}
-
-      {demo && !result.acceptUrl && (
-        // Demo (bezoeker = verhuizer): de knop doet alsof, en legt daarna uit
-        // wat er bij een echte klant gebeurt.
-        <div className="rounded-xl border border-slate-200 p-4 text-center">
-          {!demoBooked ? (
-            <>
-              <p className="text-sm font-semibold">Klopt het en wil je doorgaan?</p>
-              <button
-                type="button"
-                onClick={() => {
-                  setDemoBooked(true);
-                  // Persoonlijke demolink: 🔥 in de verkoop-CRM van ontruimAI.
-                  if (prospect) {
-                    void fetch("/api/widget/demo-event", {
-                      method: "POST",
-                      headers: { "Content-Type": "application/json" },
-                      body: JSON.stringify({ prospect }),
-                    }).catch(() => {});
-                  }
-                }}
-                className={`mt-3 inline-block rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md ${ACCENT_BG}`}
-              >
-                Ja, ik wil deze {isClearance ? "ontruiming" : "verhuizing"} boeken
-              </button>
-              <p className="mt-2 text-xs text-slate-600">Probeer het: dit is wat je klant ziet.</p>
-            </>
-          ) : (
-            // Slotscherm: wat de verhuizer zelf krijgt, en hoe hij het inzet.
-            <div className="text-left">
-              <p className="flex items-center justify-center gap-1.5 text-sm font-semibold">
-                <CircleCheck className="size-4 text-emerald-600" /> Boeking ontvangen (demo)
-              </p>
-
-              {result.planning && (
-                <div className="mt-4 rounded-xl bg-slate-50 p-4">
-                  <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                    Dit krijg jij als verhuizer
-                  </p>
-                  <p className="mt-1 text-sm text-slate-700">
-                    Meteen een mail met de aanvraag, en wat je moet inplannen:
-                  </p>
-                  <ul className="mt-3 space-y-2 text-sm">
-                    {planningRows(result.planning, result.totalVolumeM3).map((r) => {
-                      const Icon = PLANNING_ICON[r.label] ?? Package;
-                      return (
-                        <li key={r.label} className="flex items-start gap-2.5">
-                          <Icon className="mt-0.5 size-4 shrink-0 text-(--accent)" />
-                          <span className="w-14 shrink-0 text-slate-500">{r.label}</span>
-                          <span className="font-semibold text-slate-900">{r.value}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                  <p className="mt-3 text-xs text-slate-600">
-                    Plus de foto&apos;s, de inventarislijst en de prijsopbouw. Boekt de klant? Dan
-                    krijg je direct een melding en bel jij alleen nog om de datum vast te zetten.
-                  </p>
-                </div>
-              )}
-
-              <p className="mt-5 text-[11px] font-semibold uppercase tracking-wide text-slate-500">
-                Zo zet jij het in
-              </p>
-              <ul className="mt-2 space-y-2.5 text-sm text-slate-700">
-                {(
-                  [
-                    [Link2, "Via een linkje", "stuur het via WhatsApp aan wie belt of appt"],
-                    [Globe, "Op je website", "de widget met jouw naam en kleuren"],
-                    [MapPin, "Zelf op locatie", "sta je toch bij een klant? Scan ter plekke met je telefoon"],
-                  ] as const
-                ).map(([Icon, title, text]) => (
-                  <li key={title} className="flex items-start gap-2.5">
-                    <Icon className="mt-0.5 size-4 shrink-0 text-(--accent)" />
-                    <span>
-                      <strong>{title}:</strong> {text}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-
-            </div>
+          <p className="mt-1 text-xs text-slate-600">
+            Dit is een indicatie, geen offerte. {company.name} neemt contact met je op om het af te stemmen
+            {result.emailSent && !preview ? `. Je indicatie staat ook in je mailbox (${email}).` : "."}
+          </p>
+          {company.phone && (
+            <a
+              href={`tel:${company.phone.replace(/[^\d+]/g, "")}`}
+              className={`mt-3 inline-block rounded-full px-6 py-3 text-sm font-semibold text-white shadow-md ${ACCENT_BG}`}
+            >
+              Liever direct bellen? {company.phone}
+            </a>
+          )}
+          {backUrl && (
+            <a
+              href={backUrl}
+              className="mt-3 block rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            >
+              Terug naar de website van {company.name}
+            </a>
           )}
         </div>
-      )}
-
-      <div>
-        <h3 className="mb-1 text-sm font-semibold">Herkende inboedel</h3>
-        <ul className="text-sm text-slate-600">
-          {result.inventory.map((it, i) => (
-            <li key={i} className="flex justify-between border-b border-slate-100 py-1">
-              <span>
-                {it.quantity}× {it.name}
-              </span>
-              <span>{m3(it.volumeM3 * it.quantity, 2)} m³</span>
-            </li>
-          ))}
-        </ul>
       </div>
-
-      <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-center">
-        <p className="flex items-center justify-center gap-1.5 text-sm font-semibold">
-          {!preview && <CircleCheck className="size-4 text-emerald-600" />}
-          {preview
-            ? "Dit was een test"
-            : onspot
-              ? "Opgeslagen bij je leads"
-              : demo && result.emailSent
-                ? "Check je mailbox"
-                : "Je offerte is verzonden"}
-        </p>
-        <p className="mt-1 text-xs text-slate-600">
-          {preview
-            ? "Er is niets opgeslagen of verstuurd. Klopt de prijs niet? Pas je tarieven aan en test opnieuw."
-            : demo && result.emailSent
-              ? `Er staan twee mails in ${email}: de offerte zoals je klant hem krijgt, en de aanvraag zoals jij hem binnenkrijgt. Zo krijg jij straks elke aanvraag binnen, met foto's en inventarislijst.`
-            : onspot
-            ? result.emailSent
-              ? `De offerte is gemaild naar ${email}.`
-              : "De offerte kon niet gemaild worden; stuur 'm vanuit je leads."
-            : result.emailSent
-              ? `De offerte staat nu in je mailbox (${email}). ${company.name} neemt binnenkort contact met je op.`
-              : `Je aanvraag is ontvangen. ${company.name} neemt binnenkort contact met je op.`}
-        </p>
-        {/* Einde van de demo: pas hier de vervolgstap, als hij alles heeft gezien. */}
-        {demo && (
-          <div className="mt-4 border-t border-slate-200 pt-4">
-            <p className="text-sm font-semibold">Benieuwd hoe dit werkt met jouw tarieven?</p>
-            {calendlyUrl && (
-              <a
-                href={meetingHref(calendlyUrl)}
-                target="_blank"
-                rel="noopener"
-                className={`mt-3 block rounded-full px-6 py-3 text-center text-sm font-semibold text-white shadow-md ${ACCENT_BG}`}
-              >
-                Plan een vrijblijvend adviesgesprek
-              </a>
-            )}
-            {calendlyUrl && (
-              <p className="mt-2 text-xs text-slate-500">15 minuten, ook &apos;s avonds mogelijk.</p>
-            )}
-            <a
-              href="/kies-plan?plan=pro"
-              target="_top"
-              className="mt-3 inline-block text-xs text-slate-600 underline hover:text-slate-900"
-            >
-              of probeer het zelf, 14 dagen gratis
-            </a>
-          </div>
-        )}
-        {backUrl && !onspot && (
-          <a
-            href={backUrl}
-            className="mt-4 inline-block rounded-full border border-slate-300 bg-white px-5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
-          >
-            Terug naar de website van {company.name}
-          </a>
-        )}
-      </div>
-    </div>
-  );
+    );
+  })();
 
   const hiddenFileInput = (
     <input
