@@ -115,10 +115,7 @@ export function WebsiteVisual() {
                 </span>
               </div>
               <p className="mt-3 text-center text-sm leading-tight font-bold">
-                Welke <span className="text-brand-600">ruimte</span> begin je?
-              </p>
-              <p className="mx-auto mt-1 max-w-[13rem] text-center text-[9px] leading-snug text-slate-500">
-                Tik op een ruimte en maak een paar foto&apos;s. Daarna de volgende.
+                Maak foto&apos;s van elke <span className="text-brand-600">ruimte</span>
               </p>
               <div className="mt-2.5 grid grid-cols-3 gap-1.5">
                 {[

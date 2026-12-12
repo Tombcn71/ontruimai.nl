@@ -983,11 +983,10 @@ export function MoveFlow({
               </button>
             )}
             <h2 className="mt-2 text-3xl font-bold tracking-tight">
-              Welke{" "}
+              Maak foto&apos;s van elke{" "}
               <span className="text-(--accent)">
                 ruimte
-              </span>{" "}
-              {onspot ? "eerst" : "begin je"}?
+              </span>
             </h2>
             <p className="mx-auto mt-1 max-w-xs text-sm text-slate-600">
               {onspot
