@@ -3,6 +3,7 @@ import { Camera, Code2, SlidersHorizontal } from "lucide-react";
 import { Logo } from "@/app/_components/logo";
 import { GreenTheme } from "@/app/_components/green-theme";
 import { WebsiteVisual } from "@/app/_components/website-visual";
+import { PricingCards } from "@/app/_components/pricing-cards";
 import { PlatformLogos } from "@/app/_components/platform-logos";
 
 const STAPPEN = [
@@ -52,14 +53,22 @@ export default function HomePage() {
           <div className="mx-auto grid w-full max-w-5xl gap-4 px-6 py-14 sm:grid-cols-3">
             {STAPPEN.map(({ Icon, titel, tekst }, i) => (
               <div key={titel} className="rounded-2xl border p-6">
-                <span className="flex size-10 items-center justify-center rounded-full bg-primary text-primary-foreground">
-                  <Icon className="size-5" />
+                <span className="flex size-12 items-center justify-center rounded-full border-2 border-primary text-primary">
+                  <Icon className="size-6" />
                 </span>
                 <p className="mt-4 text-sm font-semibold text-muted-foreground">Stap {i + 1}</p>
                 <h2 className="text-xl font-bold">{titel}</h2>
                 <p className="mt-2 text-muted-foreground">{tekst}</p>
               </div>
             ))}
+          </div>
+        </section>
+
+        <section id="prijzen" className="border-t">
+          <div className="mx-auto w-full max-w-5xl px-6 py-14">
+            <h2 className="text-center text-3xl font-bold tracking-tight">Kies je pakket</h2>
+            <p className="mt-2 text-center text-muted-foreground">14 dagen gratis proberen, zonder betaalgegevens.</p>
+            <PricingCards />
           </div>
         </section>
       </main>

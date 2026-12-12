@@ -76,11 +76,9 @@ export const MORE_SEATS_MAILTO = `mailto:${CONTACT_EMAIL}?subject=${encodeURICom
   "ontruimAI op maat",
 )}`;
 
-/** De drie kanalen; zitten in elk plan. */
+/** De kanalen die in elk plan zitten. Nu alleen de widget; de rest komt later. */
 export const CHANNEL_FEATURES = [
-  "Via een linkje: stuur het via WhatsApp, sms of mail",
   "Via je website: de widget op je eigen site",
-  "Zelf op locatie: scan ter plekke met je telefoon",
 ];
 
 /** Onbekend of het oude "standard" (tot 2026-10-27) → Pro. */
