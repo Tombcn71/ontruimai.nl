@@ -3,8 +3,7 @@ import { Camera, Code2, SlidersHorizontal } from "lucide-react";
 import { Logo } from "@/app/_components/logo";
 import { GreenTheme } from "@/app/_components/green-theme";
 import { WebsiteVisual } from "@/app/_components/website-visual";
-
-const PLATFORMS = ["WordPress", "Wix", "Squarespace", "Shopify", "Webflow", "Jimdo"];
+import { PlatformLogos } from "@/app/_components/platform-logos";
 
 const STAPPEN = [
   { Icon: SlidersHorizontal, titel: "Stel je prijs in", tekst: "De gemiddelde prijzen van Nederland staan al klaar. Schuif naar onder of boven het gemiddelde." },
@@ -47,18 +46,7 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="border-t">
-          <div className="mx-auto w-full max-w-5xl px-6 py-10 text-center">
-            <p className="text-sm font-semibold tracking-wide text-muted-foreground uppercase">Werkt op elke website</p>
-            <ul className="mt-4 flex flex-wrap justify-center gap-2">
-              {PLATFORMS.map((p) => (
-                <li key={p} className="rounded-full border px-4 py-1.5 text-sm font-medium">
-                  {p}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        <PlatformLogos />
 
         <section className="border-t">
           <div className="mx-auto grid w-full max-w-5xl gap-4 px-6 py-14 sm:grid-cols-3">
