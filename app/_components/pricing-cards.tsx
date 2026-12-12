@@ -5,8 +5,6 @@ import Link from "next/link";
 import { ScanInfo } from "@/app/_components/scan-info";
 import {
   CHANNEL_FEATURES,
-  MORE_SEATS_MAILTO,
-  OP_MAAT_FROM_EUROS,
   PLANS,
   PLAN_ORDER,
   yearlyPerMonthEuros,
@@ -108,24 +106,13 @@ export function PricingCards() {
       </div>
       )}
 
-      <div className={`${showPrices ? "mt-10" : "mt-12"} grid items-stretch gap-4 sm:grid-cols-3 lg:gap-6`}>
+      <div className={`${showPrices ? "mt-10" : "mt-12"} grid items-stretch gap-4 sm:grid-cols-2 mx-auto max-w-3xl lg:gap-6`}>
         {PLAN_ORDER.map((id) => PLANS[id]).map((plan) => {
-          const featured = plan.id === "pro";
           return (
-            <div
-              key={plan.id}
-              className={featured ? "rounded-2xl bg-brand-600 p-0.5 shadow-xl" : ""}
-            >
+            <div key={plan.id}>
               <div
-                className={`relative flex h-full flex-col bg-background p-6 lg:p-8 ${
-                  featured ? "rounded-[15px]" : "rounded-2xl border border-border shadow-sm"
-                }`}
+                className="flex h-full flex-col rounded-2xl border border-border bg-background p-6 shadow-sm lg:p-8"
               >
-                {featured && (
-                  <span className="absolute -top-3 left-8 rounded-full bg-brand-600 px-3 py-1 text-xs font-semibold text-white">
-                    Populair
-                  </span>
-                )}
                 <h3 className="text-lg font-semibold">
                   {plan.label} <span className="font-normal text-muted-foreground">({plan.audience})</span>
                 </h3>
@@ -174,7 +161,7 @@ export function PricingCards() {
                 <Link
                   href={`/kies-plan?plan=${plan.id}`}
                   className={`mt-8 rounded-full px-6 py-3 text-center font-semibold ${
-                    featured ? "bg-brand-600 text-white hover:opacity-90" : "border border-border hover:bg-muted"
+                    "bg-brand-600 text-white hover:opacity-90"
                   }`}
                 >
                   Probeer {plan.label} gratis
@@ -183,34 +170,6 @@ export function PricingCards() {
             </div>
           );
         })}
-
-        {/* Op maat: geen vaste prijs, in een gesprek afgesproken (bijv. Pro met extra scans). */}
-        <div className="flex h-full flex-col rounded-2xl border border-dashed border-border bg-background/60 p-6 lg:p-8">
-          <h3 className="text-lg font-semibold">Op maat</h3>
-          {showPrices && (
-            <p className="mt-3 text-sm text-muted-foreground">
-              vanaf <span className="text-2xl font-bold text-foreground">€{OP_MAAT_FROM_EUROS}</span> per maand
-            </p>
-          )}
-          <p className="mt-1 min-h-11 text-sm text-muted-foreground">{PLAN_TAGLINE.premium}</p>
-          <ul className="mt-6 flex-1 space-y-3 text-sm text-muted-foreground">
-            {[
-              "Alles uit Pro",
-              `Meer dan ${PLANS.pro.scans?.toLocaleString("nl-NL")} inboedelscans per maand`,
-            ].map((text) => (
-              <li key={text} className="flex gap-2.5">
-                <CheckIcon />
-                <span>{text}</span>
-              </li>
-            ))}
-          </ul>
-                      <a
-              href={MORE_SEATS_MAILTO}
-              className="mt-8 rounded-full border border-border px-6 py-3 text-center font-semibold text-foreground/80 hover:bg-muted"
-            >
-              Neem contact op
-            </a>
-        </div>
       </div>
     </>
   );
