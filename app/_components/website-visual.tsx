@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, Camera, ImageIcon, Pointer, Sparkles, Trash2, X } from "lucide-react";
+import { ArrowLeft, Bath, Bed, Briefcase, Pointer, Sofa, Sparkles, Table, Trash2, Utensils, X } from "lucide-react";
 
 // Tijdlijn in stappen van 100 ms: pijl verschijnt, gaat naar de knop, klikt,
 // het venster staat open, sluit weer.
@@ -114,23 +114,28 @@ export function WebsiteVisual() {
                   ))}
                 </span>
               </div>
-              <p className="mt-4 text-center text-base font-bold">
-                <span className="text-brand-600">Scan</span> je woning
+              <p className="mt-3 text-center text-sm leading-tight font-bold">
+                Welke <span className="text-brand-600">ruimte</span> begin je?
               </p>
-              <p className="mx-auto mt-1 max-w-[13rem] text-center text-[10px] leading-snug text-slate-500">
-                Maak foto&apos;s terwijl je door je huis loopt, of kies bestaande foto&apos;s uit je gallerij.
+              <p className="mx-auto mt-1 max-w-[13rem] text-center text-[9px] leading-snug text-slate-500">
+                Tik op een ruimte en maak een paar foto&apos;s. Daarna de volgende.
               </p>
-              <div className="mt-3 grid grid-cols-2 gap-2">
+              <div className="mt-2.5 grid grid-cols-3 gap-1.5">
                 {[
-                  { Icon: Camera, label: "Camera" },
-                  { Icon: ImageIcon, label: "Gallerij" },
+                  { Icon: Sofa, label: "Woonkamer" },
+                  { Icon: Utensils, label: "Keuken" },
+                  { Icon: Bed, label: "Slaapkamer" },
+                  { Icon: Bath, label: "Badkamer" },
+                  { Icon: Table, label: "Eetkamer" },
+                  { Icon: Briefcase, label: "Kantoor" },
                 ].map((o) => (
-                  <div key={o.label} className="flex flex-col items-center gap-1 rounded-lg border border-slate-200 py-3">
-                    <o.Icon className="size-5 text-slate-700" />
-                    <span className="text-[11px] font-semibold">{o.label}</span>
+                  <div key={o.label} className="flex flex-col items-center gap-0.5 rounded-lg border border-slate-200 px-0.5 py-2">
+                    <o.Icon className="size-4 text-slate-500" />
+                    <span className="text-[8px] font-medium">{o.label}</span>
                   </div>
                 ))}
               </div>
+              <p className="mt-2 text-[8px] text-slate-500">0 / 14 foto&apos;s</p>
               <span className="mt-auto flex items-center justify-center gap-1 rounded-full bg-brand-600 py-2 text-[11px] font-semibold text-white">
                 <Sparkles className="size-3" /> Start AI-analyse
               </span>

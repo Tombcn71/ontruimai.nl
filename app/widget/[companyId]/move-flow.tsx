@@ -347,6 +347,8 @@ export function MoveFlow({
   const [curtains, setCurtains] = useState(false);
 
   const isClearance = moveType === "ontruiming";
+  // Eerste stap: direct de kamers (Woonkamer, Keuken, …) met camera of gallerij per kamer, op één pagina.
+  const kamersEerst = true;
 
   // Verzenden
   const [submitting, setSubmitting] = useState(false);
@@ -866,7 +868,7 @@ export function MoveFlow({
     </div>
   );
 
-  const roomPickerOpen = markt || photoMethod !== null;
+  const roomPickerOpen = kamersEerst || photoMethod !== null;
 
   // "Plan een adviesgesprek" in de demo. Persoonlijke demolink: via /gesprek, dat de
   // klik vastlegt en de opvolgmail schrapt. Anders Calendly met naam/e-mail ingevuld.
@@ -972,7 +974,7 @@ export function MoveFlow({
           </>
         ) : (
           <>
-            {!markt && (
+            {!kamersEerst && (
               <button
                 onClick={() => setPhotoMethod(null)}
                 className="text-xs text-slate-500 hover:text-slate-700"
@@ -990,7 +992,7 @@ export function MoveFlow({
             <p className="mx-auto mt-1 max-w-xs text-sm text-slate-600">
               {onspot
                 ? "Kamer voor kamer. Je kunt altijd terug om er een toe te voegen."
-                : markt
+                : kamersEerst
                   ? "Tik op een ruimte en maak een paar foto's. Daarna de volgende."
                   : "Maak foto's kamer voor kamer, je kan altijd terug om meer toe te voegen."}
             </p>
@@ -1076,9 +1078,9 @@ export function MoveFlow({
                 return (
                   <button
                     key={label}
-                    onClick={() => (markt ? setKeuzeKamer(label) : openRoomPicker(label))}
+                    onClick={() => (kamersEerst ? setKeuzeKamer(label) : openRoomPicker(label))}
                     className={`relative flex flex-col items-center gap-1.5 rounded-xl border p-3 text-center hover:bg-slate-50 ${
-                      markt && keuzeKamer === label ? "border-(--accent) ring-2 ring-(--accent)/20" : "border-slate-200"
+                      kamersEerst && keuzeKamer === label ? "border-(--accent) ring-2 ring-(--accent)/20" : "border-slate-200"
                     }`}
                   >
                     {count > 0 && (
@@ -1095,7 +1097,7 @@ export function MoveFlow({
               })}
             </div>
 
-            {markt && keuzeKamer && (
+            {kamersEerst && keuzeKamer && (
               <div className="rounded-2xl border border-slate-200 p-4 animate-in fade-in slide-in-from-top-1 duration-200">
                 <p className="text-center text-sm font-semibold">{keuzeKamer}</p>
                 <div className="mt-3 grid grid-cols-2 gap-3">
