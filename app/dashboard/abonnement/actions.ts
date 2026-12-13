@@ -62,9 +62,9 @@ export async function startCheckout(formData: FormData): Promise<void> {
     customer: customerId,
     client_reference_id: company.id,
     line_items: [{ price: await priceIdFor(lookupKeyFor(plan.id, interval)), quantity: 1 }],
-    // Betaalmethoden staan bewust niet in de code: Checkout toont wat in het Stripe-dashboard
-    // aanstaat (Instellingen > Betaalmethoden): Wero/iDEAL en SEPA-incasso. Zo hoeft de code niet
-    // mee als Stripe een naam wijzigt, en loopt niemand vast op een methode die nog niet actief is.
+    // Alleen Nederland: iDEAL | Wero (eerste betaling, zet een SEPA-machtiging op) en SEPA-incasso
+    // (de maandelijkse betalingen). Zonder deze regel toont Checkout bij een abonnement alleen SEPA.
+    allowed_payment_method_types: ["ideal", "sepa_debit"],
     subscription_data: {
       metadata: { companyId: company.id },
       ...(trialMsLeft > MIN_TRIAL_MS
