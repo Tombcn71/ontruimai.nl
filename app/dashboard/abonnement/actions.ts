@@ -39,10 +39,19 @@ export async function startCheckout(formData: FormData): Promise<void> {
     const customer = await stripe.customers.create({
       email: company.email,
       name: company.name,
+      // Checkout vult het factuurland hieruit in; zonder land kiest Stripe zelf (bijv. Spanje
+      // via het account), en dan verdwijnt iDEAL uit het scherm.
+      address: { country: "NL" },
       metadata: { companyId: company.id, clerkOrgId: company.clerkOrgId ?? "" },
     });
     customerId = customer.id;
     await setStripeCustomerId(company.id, customerId);
+  } else {
+    // Bestaande klant zonder land (aangemaakt vóór deze regel): alsnog op Nederland zetten.
+    const bestaand = await stripe.customers.retrieve(customerId);
+    if (!("deleted" in bestaand && bestaand.deleted) && !(bestaand as { address?: { country?: string | null } | null }).address?.country) {
+      await stripe.customers.update(customerId, { address: { country: "NL" } });
+    }
   }
 
   const trialMsLeft = company.trialEndsAt.getTime() - Date.now();
