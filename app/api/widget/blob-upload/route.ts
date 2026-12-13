@@ -1,4 +1,5 @@
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/blob/client";
+import { issueSignedToken } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { CORS } from "@/lib/widget-request";
 
@@ -8,25 +9,35 @@ export function OPTIONS() {
   return new NextResponse(null, { status: 204, headers: CORS });
 }
 
+const FOTO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_BYTES = 15 * 1024 * 1024;
+
 /**
- * Geeft een kortlevend upload-token uit zodat de browser de (verkleinde) foto's
- * rechtstreeks naar Vercel Blob stuurt — buiten de 4,5 MB serverless-limiet om.
+ * Geeft de browser een kortlevende presigned upload-link, zodat de (verkleinde)
+ * foto's rechtstreeks naar Vercel Blob gaan, buiten de 4,5 MB serverless-limiet om.
+ * Nieuwe Blob-aanpak: ondertekend via Vercel OIDC (BLOB_STORE_ID), geen read-write-token.
  */
 export async function POST(request: Request): Promise<NextResponse> {
-  const body = (await request.json()) as HandleUploadBody;
+  const body = (await request.json()) as HandleUploadPresignedBody;
 
   try {
-    const result = await handleUpload({
+    const result = await handleUploadPresigned({
       body,
       request,
-      onBeforeGenerateToken: async () => ({
-        allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
-        maximumSizeInBytes: 15 * 1024 * 1024,
-        addRandomSuffix: true,
-        validUntil: Date.now() + 10 * 60 * 1000,
-      }),
-      onUploadCompleted: async () => {
-        // geen actie nodig — de URL's komen via de submit binnen
+      getSignedToken: async (pathname) => {
+        if (!pathname.startsWith("widget/")) throw new Error("Ongeldig pad");
+        const validUntil = Date.now() + 10 * 60 * 1000;
+        const token = await issueSignedToken({
+          pathname,
+          operations: ["put"],
+          validUntil,
+          allowedContentTypes: FOTO_TYPES,
+          maximumSizeInBytes: MAX_BYTES,
+        });
+        return {
+          token,
+          urlOptions: { validUntil, allowedContentTypes: FOTO_TYPES, maximumSizeInBytes: MAX_BYTES },
+        };
       },
     });
     return NextResponse.json(result, { headers: CORS });

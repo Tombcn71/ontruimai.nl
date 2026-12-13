@@ -125,7 +125,7 @@ export async function deleteAccount(
   }
 
   const photos = await listCompanyPhotoUrls(company.id);
-  if (photos.length && process.env.BLOB_READ_WRITE_TOKEN) {
+  if (photos.length && (process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID)) {
     for (let i = 0; i < photos.length; i += 500) await del(photos.slice(i, i + 500));
   }
 

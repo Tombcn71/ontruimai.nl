@@ -1,24 +1,38 @@
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { handleUploadPresigned, type HandleUploadPresignedBody } from "@vercel/blob/client";
+import { issueSignedToken } from "@vercel/blob";
 import { NextResponse } from "next/server";
 import { requireAdminCompany } from "@/lib/current-company";
 
 export const runtime = "nodejs";
 
-/** Upload-token voor het logo: de browser stuurt het bestand rechtstreeks naar Vercel Blob. */
+const LOGO_TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_BYTES = 15 * 1024 * 1024;
+
+/**
+ * Presigned upload-link voor het logo: de browser stuurt het bestand rechtstreeks
+ * naar Vercel Blob. Ondertekend via Vercel OIDC (BLOB_STORE_ID).
+ */
 export async function POST(request: Request): Promise<NextResponse> {
   const company = await requireAdminCompany();
-  const body = (await request.json()) as HandleUploadBody;
+  const body = (await request.json()) as HandleUploadPresignedBody;
 
   try {
-    const result = await handleUpload({
+    const result = await handleUploadPresigned({
       body,
       request,
-      onBeforeGenerateToken: async (pathname) => {
+      getSignedToken: async (pathname) => {
         if (!pathname.startsWith(`logos/${company.id}/`)) throw new Error("Ongeldig pad");
+        const validUntil = Date.now() + 10 * 60 * 1000;
+        const token = await issueSignedToken({
+          pathname,
+          operations: ["put"],
+          validUntil,
+          allowedContentTypes: LOGO_TYPES,
+          maximumSizeInBytes: MAX_BYTES,
+        });
         return {
-          allowedContentTypes: ["image/jpeg", "image/png", "image/webp"],
-          maximumSizeInBytes: 15 * 1024 * 1024,
-          addRandomSuffix: true,
+          token,
+          urlOptions: { validUntil, allowedContentTypes: LOGO_TYPES, maximumSizeInBytes: MAX_BYTES },
         };
       },
     });

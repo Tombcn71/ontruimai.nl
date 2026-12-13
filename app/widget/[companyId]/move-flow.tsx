@@ -25,7 +25,7 @@ import {
 import { FLOOR_TYPES, boxCount, totalVolume, type MovePlanning } from "@/lib/pricing";
 import { planningRows } from "@/lib/planning";
 import { ChevronRight, CircleCheck, Clock, Globe, Info, Link2, Loader2, Package, Star, Truck, Users, type LucideIcon } from "lucide-react";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import { useRouter } from "next/navigation";
 import { Logo } from "@/app/_components/logo";
 import { AddressInput, EMPTY_ADDRESS, addressText, type AddressValue } from "./address-input";
@@ -441,13 +441,13 @@ export function MoveFlow({
         // Echte aanvraag: foto direct naar Vercel Blob (buiten de serverless-limiet om).
         if (!demo && !preview) {
           try {
-            const res = await upload(`widget/${company.id}/${id}.jpg`, blob, {
+            const res = await uploadPresigned(`widget/${company.id}/${id}.jpg`, blob, {
               access: "public",
               handleUploadUrl: "/api/widget/blob-upload",
             });
             photo.blobUrl = res.url;
           } catch {
-            // geen blob-token / upload mislukt — ga door zonder opgeslagen foto
+            // upload mislukt — ga door zonder opgeslagen foto
           }
         }
         incoming.push(photo);

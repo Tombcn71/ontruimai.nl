@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { upload } from "@vercel/blob/client";
+import { uploadPresigned } from "@vercel/blob/client";
 import { Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,7 +16,7 @@ export function LogoUpload({ companyId, logoUrl }: { companyId: string; logoUrl:
     setError(null);
     try {
       const ext = file.name.split(".").pop()?.toLowerCase() || "png";
-      const blob = await upload(`logos/${companyId}/logo.${ext}`, file, {
+      const blob = await uploadPresigned(`logos/${companyId}/logo-${Date.now()}.${ext}`, file, {
         access: "public",
         handleUploadUrl: "/api/logo-upload",
       });

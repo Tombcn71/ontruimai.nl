@@ -14,7 +14,7 @@ export async function deleteExpiredPhotos({ dryRun = false } = {}): Promise<{
   blobs: number;
   leads: number;
 }> {
-  if (!process.env.BLOB_READ_WRITE_TOKEN) return { blobs: 0, leads: 0 };
+  if (!process.env.BLOB_READ_WRITE_TOKEN && !process.env.BLOB_STORE_ID) return { blobs: 0, leads: 0 };
   const cutoff = new Date();
   cutoff.setMonth(cutoff.getMonth() - PHOTO_RETENTION_MONTHS);
 
