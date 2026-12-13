@@ -73,8 +73,8 @@ export async function startCheckout(formData: FormData): Promise<void> {
     },
     billing_address_collection: "required",
     // B2B vanuit Spanje: geen btw, die wordt verlegd naar de klant. Daarvoor is
-    // een btw-nummer nodig; de factuur-voettekst in Stripe vermeldt de verlegging.
-    tax_id_collection: { enabled: true, required: "if_supported" },
+    // een btw-nummer; dat veld is optioneel (niet verplicht), de klant mag het invullen.
+    tax_id_collection: { enabled: true, required: "never" },
     customer_update: { address: "auto", name: "auto" },
     allow_promotion_codes: true,
     locale: "nl",
