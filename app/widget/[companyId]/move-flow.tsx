@@ -733,6 +733,9 @@ export function MoveFlow({
   async function submit() {
     setSubmitting(true);
     setError(null);
+    // Bij een echte aanvraag gaan we naar de offerte: de knop blijft dan op "wordt berekend"
+    // staan tot de nieuwe pagina laadt, zodat er geen schok is.
+    let naarOfferte = false;
     try {
       const photoRooms = (roomInventory ?? []).flatMap((r) =>
         Array.from({ length: Math.max(1, r.photoCount) }, () => r.name),
@@ -822,6 +825,7 @@ export function MoveFlow({
           sessionStorage.removeItem(draftKey); // offerte verstuurd: concept opruimen
         } catch {}
         const u = new URL(offerteUrl, window.location.origin);
+        naarOfferte = true;
         window.location.assign(u.pathname + u.search);
         return;
       }
@@ -832,7 +836,7 @@ export function MoveFlow({
     } catch (err) {
       setError(err instanceof Error ? err.message : "Er ging iets mis.");
     } finally {
-      setSubmitting(false);
+      if (!naarOfferte) setSubmitting(false);
     }
   }
 
@@ -2295,7 +2299,7 @@ export function MoveFlow({
 
   const nextLabel =
     step === 0
-      ? "Start AI-prijs"
+      ? "Start AI-analyse"
       : step === 1
         ? "Bevestigen"
         : marktKeuze && fase === "detail"

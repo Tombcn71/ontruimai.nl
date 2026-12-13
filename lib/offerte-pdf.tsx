@@ -1,7 +1,7 @@
 import { Document, Page, StyleSheet, Text, View, renderToBuffer } from "@react-pdf/renderer";
 import type { Company, Lead } from "@/lib/db";
 import { formatDate, formatEuroCents } from "@/lib/format";
-import { offerteGeldigTot, offerteInboedel, offerteReferentie } from "@/lib/offerte";
+import { offerteGeldigTot, offerteReferentie } from "@/lib/offerte";
 
 const kleurVan = (c: string) => (/^#[0-9a-fA-F]{6}$/.test(c) ? c : "#2563eb");
 // Standaardlettertype (Helvetica) kent geen pijl, wiskundig minteken of m³-superscript.
@@ -25,7 +25,6 @@ const s = StyleSheet.create({
 
 function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
   const kleur = kleurVan(company.primaryColor);
-  const inboedel = offerteInboedel(lead);
   const volume = Number(lead.totalVolumeM3);
   return (
     <Document title={`Offerte ${offerteReferentie(lead)}`} author={company.name}>
@@ -80,21 +79,6 @@ function OffertePdf({ company, lead }: { company: Company; lead: Lead }) {
             <Text style={[s.vet, { fontSize: 13, color: kleur }]}>{formatEuroCents(lead.totalCents)}</Text>
           </View>
         </View>
-
-        {inboedel.length > 0 && (
-          <View style={s.blok}>
-            <Text style={s.kop}>Herkende inboedel</Text>
-            {inboedel.map((r, i) => (
-              <View key={i} style={s.lijn}>
-                <Text style={{ color: "#475569" }}>
-                  {pdfTekst(r.name)}
-                  {r.room ? ` (${pdfTekst(r.room)})` : ""}
-                </Text>
-                <Text>{r.quantity}×</Text>
-              </View>
-            ))}
-          </View>
-        )}
 
         <Text style={s.noot}>
           Deze prijsindicatie is automatisch berekend op basis van foto&apos;s van de woning. {company.name} bevestigt de

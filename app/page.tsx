@@ -1,9 +1,10 @@
 import Link from "next/link";
-import { Camera, Check, Code2, Keyboard, MapPin, Play, SlidersHorizontal, Zap } from "lucide-react";
+import { Camera, Check, Code2, Keyboard, MapPin, SlidersHorizontal, Zap } from "lucide-react";
 import { Logo } from "@/app/_components/logo";
 import { GreenTheme } from "@/app/_components/green-theme";
 import { SmoothAnchors } from "@/app/_components/smooth-anchors";
 import { MobileMenu } from "@/app/_components/mobile-menu";
+import { DemoSpeler } from "@/app/_components/demo-speler";
 import { WebsiteVisual } from "@/app/_components/website-visual";
 import { PricingCards } from "@/app/_components/pricing-cards";
 import { PlatformLogos } from "@/app/_components/platform-logos";
@@ -77,13 +78,7 @@ export default function HomePage() {
                 >
                   Probeer gratis
                 </Link>
-                {/* TODO: koppelen aan de demovideo */}
-                <button
-                  type="button"
-                  className="inline-flex h-14 items-center justify-center gap-2.5 rounded-xl border-2 border-primary bg-background px-8 text-lg font-semibold text-primary transition hover:bg-primary/5"
-                >
-                  <Play className="size-4 fill-current" /> Bekijk de demo
-                </button>
+                <DemoSpeler calendlyUrl={process.env.CALENDLY_URL ?? null} from="home" />
               </div>
               <p className="mt-4 flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
                 <span className="inline-flex items-center gap-1.5">

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { Check, Download, Phone } from "lucide-react";
 import { getCompanyById } from "@/lib/companies";
 import { bookingUrl, getLeadForBooking } from "@/lib/leads";
-import { offerteGeldigTot, offerteInboedel, offerteReferentie } from "@/lib/offerte";
+import { offerteGeldigTot, offerteReferentie } from "@/lib/offerte";
 import { invoiceFromLead } from "@/lib/invoices";
 import { InvoiceView, invoiceColor } from "@/app/dashboard/_invoice/invoice-view";
 import { formatDate, formatDateTime, formatEuroCents } from "@/lib/format";
@@ -64,12 +64,11 @@ export default async function BookingPage({
   const kleur = /^#[0-9a-fA-F]{6}$/.test(company.primaryColor) ? company.primaryColor : "#2563eb";
   const deelUrl = bookingUrl(lead) ?? "";
   const pdfUrl = `/boeken/${lead.id}/pdf?t=${encodeURIComponent(token)}`;
-  const inboedel = offerteInboedel(lead);
   const volume = Number(lead.totalVolumeM3);
 
   return (
     <div className="min-h-dvh bg-slate-100 px-4 pt-6 pb-28 text-slate-900 sm:pt-10" style={{ "--accent": kleur } as React.CSSProperties}>
-      <div className="mx-auto max-w-2xl space-y-4 lg:max-w-4xl">
+      <div className="mx-auto max-w-2xl space-y-4 duration-500 animate-in fade-in lg:max-w-4xl">
         {/* Kop: bedrijf en offertegegevens */}
         <section className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
           <div className="h-1.5" style={{ background: kleur }} />
@@ -77,12 +76,20 @@ export default async function BookingPage({
             <div>
               {company.logoUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element
-                <img src={company.logoUrl} alt={company.name} className="mb-2 h-10 w-auto" />
-              ) : null}
+                <img src={company.logoUrl} alt={company.name} className="mb-3 h-14 w-auto max-w-[200px] object-contain" />
+              ) : (
+                <span
+                  className="mb-3 flex size-14 items-center justify-center rounded-xl text-2xl font-bold text-white"
+                  style={{ background: kleur }}
+                >
+                  {company.name.trim().charAt(0).toUpperCase()}
+                </span>
+              )}
               <p className="text-lg font-bold" style={{ color: kleur }}>{company.name}</p>
               {company.baseAddress && <p className="text-sm text-slate-500">{company.baseAddress}</p>}
               {company.phone && <p className="text-sm text-slate-500">{company.phone}</p>}
               <p className="text-sm text-slate-500">{company.email}</p>
+              {company.kvkNumber && <p className="text-sm text-slate-500">KvK {company.kvkNumber}</p>}
             </div>
             <div className="sm:text-right">
               <h1 className="text-2xl font-bold tracking-tight">Offerte</h1>
@@ -96,8 +103,7 @@ export default async function BookingPage({
           <div className="border-t border-slate-100 px-6 py-5 text-sm leading-relaxed text-slate-600">
             <p className="font-semibold text-slate-900">Beste {lead.customerName},</p>
             <p className="mt-2">
-              Bedankt voor je aanvraag. Op basis van je foto&apos;s hebben we de inboedel herkend en een prijs berekend.
-              Hieronder vind je je offerte. Je kunt hem downloaden en delen met je familie.
+              Bedankt voor je aanvraag. Hieronder vind je je offerte. Je kunt hem downloaden en delen met je familie.
             </p>
           </div>
         </section>
@@ -107,12 +113,14 @@ export default async function BookingPage({
           <p className="text-sm font-semibold tracking-wide text-slate-500 uppercase">Ontruiming</p>
           <div className="mt-2 grid gap-1 text-sm text-slate-600">
             {lead.fromAddress && <p>{lead.fromAddress}</p>}
-            <p>
-              {volume > 0 ? `${volume.toLocaleString("nl-NL", { maximumFractionDigits: 1 })} m³ inboedel` : null}
-              {volume > 0 && lead.moveDate ? " · " : null}
-              {lead.moveDate ? `voorkeursdatum ${formatDate(lead.moveDate)}` : null}
-            </p>
+            {lead.moveDate && <p>Voorkeursdatum {formatDate(lead.moveDate)}</p>}
           </div>
+          {volume > 0 && (
+            <div className="mt-4 flex items-baseline justify-between gap-4 rounded-xl bg-slate-50 px-4 py-3">
+              <span className="text-sm text-slate-600">Hoeveelheid spullen</span>
+              <span className="text-xl font-bold tabular-nums">{volume.toLocaleString("nl-NL", { maximumFractionDigits: 1 })} m³</span>
+            </div>
+          )}
           <ul className="mt-4 divide-y divide-slate-100 text-sm">
             {lead.priceBreakdown.map((l, i) => (
               <li key={i} className="flex justify-between gap-4 py-2">
@@ -133,24 +141,6 @@ export default async function BookingPage({
             Automatisch berekend op basis van je foto&apos;s. {company.name} bevestigt de definitieve prijs met je.
           </p>
         </section>
-
-        {/* Inboedel */}
-        {inboedel.length > 0 && (
-          <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
-            <h2 className="font-bold">Herkende inboedel</h2>
-            <ul className="mt-3 grid gap-x-6 text-sm sm:grid-cols-2">
-              {inboedel.map((r, i) => (
-                <li key={i} className="flex justify-between gap-3 border-b border-slate-100 py-1.5">
-                  <span className="text-slate-600">
-                    {r.name}
-                    {r.room ? <span className="text-slate-400"> · {r.room}</span> : null}
-                  </span>
-                  <span className="tabular-nums">{r.quantity}×</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
 
         {/* Akkoord */}
         <section className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200">
