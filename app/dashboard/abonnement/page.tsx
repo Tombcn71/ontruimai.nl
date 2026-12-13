@@ -108,6 +108,39 @@ export default async function SubscriptionPage({
         </div>
       )}
 
+      {/* Kort en duidelijk: welk plan, tot wanneer het loopt, hoeveel scans er nog zijn. */}
+      <Card className="mb-6 border-primary/40">
+        <CardContent className="grid gap-6 sm:grid-cols-2">
+          <div>
+            <p className="text-sm text-muted-foreground">Je abonnement</p>
+            <p className="mt-1 flex items-center gap-2 text-2xl font-bold">
+              {plan.label}
+              <Badge variant="secondary">
+                {term?.cancelAt ? "Opgezegd" : trial.kind === "expired" ? "Verlopen" : "Actief"}
+              </Badge>
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {trial.kind === "expired"
+                ? "Je proefperiode is afgelopen."
+                : term?.cancelAt
+                  ? `Loopt tot ${formatDate(term.cancelAt)}. Daarna stopt het.`
+                  : `Loopt tot ${formatDate(term?.periodEnd ?? company.trialEndsAt)}${
+                      subscribed ? ", daarna verlengt het vanzelf." : "."
+                    }`}
+            </p>
+          </div>
+          <div>
+            <p className="text-sm text-muted-foreground">Inboedelscans deze maand</p>
+            <p className="mt-1 text-2xl font-bold tabular-nums">
+              {usage.limit === null ? "Onbeperkt" : `${Math.max(0, usage.limit - usage.used)} over`}
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {usage.limit === null ? `${usage.used} gebruikt` : `${usage.used} van ${usage.limit} gebruikt`}
+            </p>
+          </div>
+        </CardContent>
+      </Card>
+
       <div className="grid gap-4 sm:grid-cols-2">
         <Card className="gap-3">
           <CardHeader>

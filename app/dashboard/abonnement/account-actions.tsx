@@ -62,8 +62,8 @@ export function CancelSubscription({
       <CardHeader>
         <CardTitle>Abonnement opzeggen</CardTitle>
         <CardDescription>
-          Je abonnement loopt door{endsOn ? ` tot ${endsOn}` : " tot het einde van je periode"}. Daarna
-          betaal je niets meer. Je gegevens blijven bewaard, dus je kunt later zo weer verder.
+          Zeg je op, dan kun je ontruimAI gebruiken{endsOn ? ` tot ${endsOn}` : " tot het einde van je periode"}.
+          Daarna betaal je niets meer. Je gegevens blijven bewaard, dus je kunt later zo weer verder.
         </CardDescription>
       </CardHeader>
       <CardContent>
