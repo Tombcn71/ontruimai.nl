@@ -168,13 +168,13 @@ function inventoryBlock(d: QuoteData): string {
 function customerEmailHtml(d: QuoteData, banner = "", footer = ""): string {
   return baseLayout(
     d.company,
-    `${banner}<h1 style="font-size:20px">Je offerte-indicatie</h1>
+    `${banner}<h1 style="font-size:20px">Je offerte staat klaar</h1>
      <p style="font-size:14px">Beste ${esc(d.customer.name)},</p>
      <p style="font-size:14px">Bedankt voor je aanvraag bij ${esc(d.company.name)}. Op basis van de foto's die je hebt geüpload hebben we automatisch een inschatting gemaakt van je inboedel en de kosten.</p>
+     ${d.acceptUrl ? bookButton(d) : ""}
      ${moveSummary(d)}
      <h3 style="font-size:16px">Prijsindicatie</h3>
      ${priceBlock(d)}
-     ${d.acceptUrl ? bookButton(d) : ""}
      <p style="font-size:13px;color:#64748b">Dit is een automatische indicatie op basis van foto-analyse en geen bindende offerte. ${esc(d.company.name)} neemt binnenkort contact met je op om de details te bevestigen.</p>
      <h3 style="font-size:16px">Herkende inboedel</h3>
      ${inventoryBlock(d)}
@@ -183,17 +183,19 @@ function customerEmailHtml(d: QuoteData, banner = "", footer = ""): string {
   );
 }
 
-/** Grote knop "Ja, ik wil boeken" in de huisstijlkleur van de verhuizer. */
+/** Grote knop naar de offerte online, in de huisstijlkleur van het bedrijf. */
 function bookButton(d: QuoteData): string {
-  return bookButtonHtml(d.company, d.acceptUrl!, d.move.type);
+  return bookButtonHtml(d.company, d.acceptUrl!);
 }
 
-function bookButtonHtml(company: Company, acceptUrl: string, moveType: string): string {
-  const what = moveType === "ontruiming" ? "ontruiming" : "verhuizing";
+/**
+ * Knop "Bekijk je offerte online": de offertepagina (/boeken/[leadId]) waar de
+ * klant akkoord geeft, de pdf downloadt en de offerte deelt. Geen bijlage.
+ */
+function bookButtonHtml(company: Company, acceptUrl: string): string {
   return `<div style="margin:24px 0;text-align:center">
-    <p style="font-size:14px;margin:0 0 12px">Klopt het en wil je doorgaan?</p>
-    ${brandButton(company, acceptUrl, `Ja, ik wil deze ${what} boeken`)}
-    <p style="font-size:12px;color:#64748b;margin:12px 0 0">${esc(company.name)} bevestigt daarna de details met je.</p>
+    ${brandButton(company, acceptUrl, "Bekijk je offerte online")}
+    <p style="font-size:12px;color:#64748b;margin:12px 0 0">Daar kun je akkoord geven, de offerte als pdf downloaden en delen met je familie.</p>
   </div>`;
 }
 
@@ -235,7 +237,7 @@ export async function sendQuoteFollowUp(input: {
       `<p style="font-size:14px">Beste ${esc(input.customerName)},</p>
        <p style="font-size:14px">Een paar dagen geleden kreeg je van ons een offerte-indicatie voor je ${what}${when}: <strong>${formatEuroCents(input.totalCents)}</strong> incl. btw.</p>
        <p style="font-size:14px">${contact}</p>
-       ${bookButtonHtml(c, input.acceptUrl, input.moveType)}
+       ${bookButtonHtml(c, input.acceptUrl)}
        ${signatureBlock(c)}`,
     ),
   });
@@ -708,7 +710,7 @@ export async function sendQuoteEmails(
       from: fromHeader,
       to: d.customer.email,
       replyTo: d.company.email,
-      subject: `Je offerte-indicatie van ${d.company.name}`,
+      subject: `Je offerte van ${d.company.name}`,
       html: customerEmailHtml(d),
     }),
   ];

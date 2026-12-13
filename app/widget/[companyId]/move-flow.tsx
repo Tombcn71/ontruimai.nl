@@ -813,6 +813,19 @@ export function MoveFlow({
       if (data.limitReached) return window.location.reload();
       if (!res.ok) throw new Error(data.error ?? "Er ging iets mis.");
 
+      // Echte aanvraag: meteen door naar de offertepagina, in hetzelfde venster
+      // (de laag op de site van de ontruimer). Relatief pad, zodat het op elk domein werkt.
+      // Demo, preview en Test je tarieven hebben geen acceptUrl en tonen het resultaat hier.
+      const offerteUrl = (data as Result).acceptUrl;
+      if (offerteUrl) {
+        try {
+          sessionStorage.removeItem(draftKey); // offerte verstuurd: concept opruimen
+        } catch {}
+        const u = new URL(offerteUrl, window.location.origin);
+        window.location.assign(u.pathname + u.search);
+        return;
+      }
+
       setResult(data as Result);
       setStep(RESULT_STEP);
       if (demo && !preview) track("Demo afgerond", { via: prospect ? "CRM-link" : "website" });

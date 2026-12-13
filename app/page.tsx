@@ -2,6 +2,8 @@ import Link from "next/link";
 import { Camera, Check, Code2, Keyboard, MapPin, Play, SlidersHorizontal, Zap } from "lucide-react";
 import { Logo } from "@/app/_components/logo";
 import { GreenTheme } from "@/app/_components/green-theme";
+import { SmoothAnchors } from "@/app/_components/smooth-anchors";
+import { MobileMenu } from "@/app/_components/mobile-menu";
 import { WebsiteVisual } from "@/app/_components/website-visual";
 import { PricingCards } from "@/app/_components/pricing-cards";
 import { PlatformLogos } from "@/app/_components/platform-logos";
@@ -34,12 +36,27 @@ export default function HomePage() {
   return (
     <div className="flex min-h-full flex-col">
       <GreenTheme />
-      <header className="border-b">
-        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-6">
+      <SmoothAnchors />
+      <header className="relative border-b">
+        <div className="mx-auto grid h-16 w-full max-w-5xl grid-cols-[1fr_auto_1fr] items-center px-6">
           <Logo className="text-lg" />
-          <Link href="/inloggen" className="text-sm font-medium hover:text-primary">
-            Inloggen
-          </Link>
+          <nav className="hidden items-center gap-8 text-sm font-medium md:flex">
+            <a href="#voordelen" className="hover:text-primary">
+              Wat win je
+            </a>
+            <a href="#prijzen" className="hover:text-primary">
+              Wat kost het
+            </a>
+            <a href="#zo-werkt-het" className="hover:text-primary">
+              Hoe werkt het
+            </a>
+          </nav>
+          <div className="col-start-3 justify-self-end">
+            <Link href="/inloggen" className="hidden text-sm font-medium hover:text-primary md:inline">
+              Inloggen
+            </Link>
+            <MobileMenu />
+          </div>
         </div>
       </header>
 
