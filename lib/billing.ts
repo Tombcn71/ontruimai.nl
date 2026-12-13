@@ -26,6 +26,10 @@ export async function syncSubscription(sub: Stripe.Subscription): Promise<void> 
     return;
   }
 
+  // Wacht nog op de eerste betaling (bijv. iDEAL/SEPA): niets wijzigen. Zodra de betaling
+  // slaagt of mislukt, volgt een nieuw event. Anders staat een betalende klant even als opgezegd.
+  if (sub.status === "incomplete") return;
+
   // Een oud (opgezegd) abonnement mag een nieuwer abonnement niet overschrijven.
   if (company.stripeSubscriptionId && company.stripeSubscriptionId !== sub.id) {
     if (mapStripeStatus(sub.status) === "canceled") return;

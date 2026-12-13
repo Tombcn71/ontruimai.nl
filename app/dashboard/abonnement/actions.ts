@@ -53,10 +53,9 @@ export async function startCheckout(formData: FormData): Promise<void> {
     customer: customerId,
     client_reference_id: company.id,
     line_items: [{ price: await priceIdFor(lookupKeyFor(plan.id, interval)), quantity: 1 }],
-    // iDEAL (Stripe zet daar een SEPA-incasso op voor de volgende maanden, dus SEPA
-    // Direct Debit moet in het dashboard aan blijven) en kaart, incl. Apple Pay en
-    // Nederlandse bankpassen (Visa Debit / Debit Mastercard).
-    allowed_payment_method_types: ["ideal", "card"],
+    // Betaalmethoden staan bewust niet in de code: Checkout toont wat in het Stripe-dashboard
+    // aanstaat (Instellingen > Betaalmethoden): Wero/iDEAL en SEPA-incasso. Zo hoeft de code niet
+    // mee als Stripe een naam wijzigt, en loopt niemand vast op een methode die nog niet actief is.
     subscription_data: {
       metadata: { companyId: company.id },
       ...(trialMsLeft > MIN_TRIAL_MS
