@@ -103,7 +103,7 @@ export default async function BookingPage({
           <div className="border-t border-slate-100 px-6 py-5 text-sm leading-relaxed text-slate-600">
             <p className="font-semibold text-slate-900">Beste {lead.customerName},</p>
             <p className="mt-2">
-              Bedankt voor je aanvraag. Hieronder vind je je offerte. Je kunt hem downloaden en delen met je familie.
+              Bedankt voor je aanvraag. Hieronder vind je je offerte. Mocht je nog vragen hebben, neem dan gerust contact met ons op.
             </p>
           </div>
         </section>

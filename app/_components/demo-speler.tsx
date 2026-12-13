@@ -88,14 +88,6 @@ export function DemoSpeler({
               controls={!slot && !wacht}
               playsInline
               preload="auto"
-              onTimeUpdate={(e) => {
-                // De overlay komt 5 seconden voor het einde; daaronder loopt de muziek nog door.
-                const v = e.currentTarget;
-                if (!slot && v.duration > 6 && v.duration - v.currentTime < 5) {
-                  setSlot(true);
-                  track("Demo uitgekeken", { from });
-                }
-              }}
               onEnded={() => setSlot(true)}
               className="max-h-full max-w-full"
             />

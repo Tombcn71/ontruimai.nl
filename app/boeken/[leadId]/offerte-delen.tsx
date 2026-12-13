@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check, Copy, Mail } from "lucide-react";
 
 /**
- * Balk onderaan de offerte: delen met familie via WhatsApp of mail, of de link
+ * Balk onderaan de offerte: delen via WhatsApp of mail, of de link
  * kopiëren. Werkt ook in de widget-laag op de site van de ontruimer.
  */
 export function OfferteDelen({ url, bedrijf, kleur }: { url: string; bedrijf: string; kleur: string }) {
