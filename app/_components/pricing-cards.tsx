@@ -38,6 +38,8 @@ function planFeatures(plan: Plan): Feature[] {
   return [
     scans,
     ...CHANNEL_FEATURES.map((text) => ({ text })),
+    { text: "Offerte direct naar je klant en in je mailbox" },
+    { text: "Dashboard met al je aanvragen, foto's en inboedellijsten" },
     { text: "White-label: je eigen bedrijfsnaam en huisstijlkleur" },
     { text: "Tarieven volledig instelbaar: m³, km en toeslagen" },
     { text: "Automatische herinnering bij openstaande offertes" },
