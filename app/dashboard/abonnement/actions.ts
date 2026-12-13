@@ -62,9 +62,9 @@ export async function startCheckout(formData: FormData): Promise<void> {
     customer: customerId,
     client_reference_id: company.id,
     line_items: [{ price: await priceIdFor(lookupKeyFor(plan.id, interval)), quantity: 1 }],
-    // Alleen Nederland: iDEAL | Wero (eerste betaling, zet een SEPA-machtiging op) en SEPA-incasso
-    // (de maandelijkse betalingen). Zonder deze regel toont Checkout bij een abonnement alleen SEPA.
-    allowed_payment_method_types: ["ideal", "sepa_debit"],
+    // Alleen Nederland: klant ziet alleen iDEAL | Wero. Stripe zet daar zelf een SEPA-machtiging op
+    // voor de maandelijkse betalingen; daarom moet SEPA Direct Debit in het dashboard aan blijven.
+    allowed_payment_method_types: ["ideal"],
     subscription_data: {
       metadata: { companyId: company.id },
       ...(trialMsLeft > MIN_TRIAL_MS
