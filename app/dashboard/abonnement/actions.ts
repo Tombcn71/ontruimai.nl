@@ -56,7 +56,7 @@ export async function startCheckout(formData: FormData): Promise<void> {
     // iDEAL (Stripe zet daar een SEPA-incasso op voor de volgende maanden, dus SEPA
     // Direct Debit moet in het dashboard aan blijven) en kaart, incl. Apple Pay en
     // Nederlandse bankpassen (Visa Debit / Debit Mastercard).
-    payment_method_types: ["ideal", "card"],
+    allowed_payment_method_types: ["ideal", "card"],
     subscription_data: {
       metadata: { companyId: company.id },
       ...(trialMsLeft > MIN_TRIAL_MS
