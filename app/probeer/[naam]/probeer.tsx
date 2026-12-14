@@ -142,6 +142,32 @@ export function Probeer({
   const rand = (k: keyof typeof klaar) =>
     k === volgende ? "border-2 border-[#2563eb] ring-4 ring-[#2563eb]/20" : klaar[k] ? "border-[#2563eb]/60 bg-[#f8fbff]" : "";
 
+  if (showSignUp) {
+    return (
+      <div className="min-h-dvh bg-linear-to-b from-[#eff6ff] to-white px-4 pb-10 pt-6">
+        <div className="mx-auto flex w-full max-w-md flex-col items-center gap-5">
+          <Logo />
+          <div className="text-center">
+            <h1 className="text-3xl font-bold tracking-tight">Maak je account aan</h1>
+            <p className="mt-2 text-slate-700">Je gegevens en prijzen staan klaar. Nog één stap.</p>
+          </div>
+          <div className="flex w-full justify-center">
+            <SignUp
+              routing="hash"
+              initialValues={{ emailAddress: data.email.trim() }}
+              forceRedirectUrl="/dashboard"
+              signInForceRedirectUrl="/dashboard"
+              appearance={{ elements: { rootBox: "w-full max-w-full", cardBox: "w-full max-w-full" } }}
+            />
+          </div>
+          <button type="button" onClick={() => setShowSignUp(false)} className="text-sm text-slate-700 underline">
+            ← Terug naar mijn gegevens
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="probeer min-h-full bg-linear-to-b from-[#eff6ff] to-white to-[40rem] px-4 pb-12 pt-6" style={{ "--muted-foreground": "#334155", "--fill": `${50 + data.pct}%` } as React.CSSProperties}>
       <style>{SCHUIF_CSS}</style>
@@ -275,29 +301,18 @@ export function Probeer({
           </CardContent>
         </Card>
 
-        {!showSignUp ? (
-          <div className="space-y-2">
-            <p className="text-center text-sm text-slate-800">
-              Gratis aanmelden, je betaalt alleen als je een klus krijgt. Wij controleren je aanmelding. Alles pas je later aan in je dashboard.
+        <div className="space-y-2">
+          <p className="text-center text-sm text-slate-800">Gratis proberen. Alles pas je later aan in je dashboard.</p>
+          {error && <p className="text-center text-sm text-destructive">{error}</p>}
+          <Button size="lg" className="h-12 w-full text-base" disabled={busy || nogNodig.length > 0 || missing > 0} onClick={aanmelden}>
+            {busy ? "Even geduld…" : "Zet me op ontruimAI"}
+          </Button>
+          {(nogNodig.length > 0 || missing > 0) && (
+            <p className="text-center text-sm font-semibold text-red-600" role="alert">
+              Nog nodig: {[...nogNodig, missing > 0 && `alle kamers aantikken (${data.rooms.length} van ${PROBEER_ROOMS.length})`].filter(Boolean).join(", ")}.
             </p>
-            {error && <p className="text-center text-sm text-destructive">{error}</p>}
-            <Button size="lg" className="h-12 w-full text-base" disabled={busy || nogNodig.length > 0 || missing > 0} onClick={aanmelden}>
-              {busy ? "Even geduld…" : "Zet me op ontruimAI"}
-            </Button>
-            {(nogNodig.length > 0 || missing > 0) && (
-              <p className="text-center text-sm font-semibold text-red-600" role="alert">
-                Nog nodig: {[...nogNodig, missing > 0 && `alle kamers aantikken (${data.rooms.length} van ${PROBEER_ROOMS.length})`].filter(Boolean).join(", ")}.
-              </p>
-            )}
-          </div>
-        ) : (
-          <div className="flex flex-col items-center gap-3">
-            <p className="text-center text-sm text-muted-foreground">
-              Kies je wachtwoord en je kunt meteen inloggen. Je staat bij klanten zodra ontruimAI je heeft goedgekeurd.
-            </p>
-            <SignUp routing="hash" initialValues={{ emailAddress: data.email.trim() }} forceRedirectUrl="/dashboard" signInForceRedirectUrl="/dashboard" />
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );
