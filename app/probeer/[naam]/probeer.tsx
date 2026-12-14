@@ -267,7 +267,7 @@ export function Probeer({
                       <dt className="text-slate-700">Klant</dt><dd>Sanne de Vries</dd>
                       <dt className="text-slate-700">Datum</dt><dd suppressHydrationWarning>{voorbeeldDatum}</dd>
                       <dt className="text-slate-700">Woning</dt><dd>Appartement, 75 m²</dd>
-                      <dt className="text-slate-700">Totaal</dt><dd><strong>{euro(test.totalCents)}</strong> incl. btw</dd>
+                      <dt className="text-slate-700">Totaal</dt><dd><strong>{euro(voorbeelden.find((v) => v.title === "Appartement")!.totalCents)}</strong> incl. btw</dd>
                     </dl>
                   </div>
                 </div>

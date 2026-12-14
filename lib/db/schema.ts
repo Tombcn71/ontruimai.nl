@@ -40,7 +40,7 @@ export const CLEARANCE_TARIFF_DEFAULTS: ClearanceTariffs = {
   holesPerUnitCents: 150,
   paintPerM2Cents: 1500,
   curtainsCents: 4000,
-  haulPerTripCents: 9500,
+  haulPerTripCents: 25000,
   floorLaminaatCents: 250,
   floorTapijtCents: 300,
   floorPvcClickCents: 400,
