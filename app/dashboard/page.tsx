@@ -1,9 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRight, CalendarDays, Inbox, Lock, Trophy, Wallet } from "lucide-react";
+import { ArrowRight, CalendarDays, Check, ChevronDown, Circle, Inbox, Lock, Trophy, Wallet } from "lucide-react";
 import { requireCompany } from "@/lib/current-company";
-import { appUrl } from "@/lib/app-url";
-import { CopyBlock } from "./embed/copy-block";
 import { getLeadStats, listLeadsForCompany } from "@/lib/leads";
 import { isLeadLocked } from "@/lib/plans";
 import { profileGaps } from "@/lib/profile-check";
@@ -38,9 +36,6 @@ export default async function DashboardOverviewPage() {
   ]);
 
   const gaps = profileGaps(company);
-  const base = appUrl();
-  const loaderScript = `<script src="${base}/embed.js" async></script>`;
-  const popupLink = `${base}/widget/${company.id}?popup`;
 
   const kpis = [
     { label: "Boekingen totaal", value: String(stats.total), icon: Inbox },
@@ -54,34 +49,55 @@ export default async function DashboardOverviewPage() {
       <PageHeader title="Overzicht" description={`Welkom terug bij ${company.name}.`} />
 
       {stats.total === 0 && (
-        <Card className="mb-4 border-[#2563eb]/40 bg-[#eff6ff]">
-          <CardHeader>
-            <CardTitle>Je prijzen staan klaar. Zet de knop op je website.</CardTitle>
-            <CardDescription className="text-slate-800">Eén link achter een knop, daarna kunnen klanten zelf een offerte aanvragen.</CardDescription>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div className="space-y-2">
-              <p className="text-sm font-semibold">1. Zet deze link achter een knop op je site</p>
-              <CopyBlock code={popupLink} />
-            </div>
-            <div className="space-y-2">
-              <p className="text-sm font-semibold">2. Optioneel: laat het openen als pop-up op je eigen site</p>
-              <p className="text-xs text-muted-foreground">Plak daarvoor ook deze regel in de header of footer van je site. Zonder deze regel opent de knop een schermvullende pagina.</p>
-              <CopyBlock code={loaderScript} />
-            </div>
-            <div className="flex flex-wrap gap-2">
-              <Button asChild>
-                <a href={popupLink} target="_blank" rel="noopener noreferrer">Zo ziet je klant het</a>
-              </Button>
-              <Button asChild variant="outline">
-                <Link href="/dashboard/tarieven">Mijn prijzen bekijken</Link>
-              </Button>
-            </div>
-          </CardContent>
-        </Card>
+        <>
+        <style>{`
+          @keyframes aan-de-slag-wiebel{0%,12%,100%{transform:translateX(0)}3%{transform:translateX(-4px)}6%{transform:translateX(4px)}9%{transform:translateX(-2px)}}
+          .aan-de-slag:not([open]){animation:aan-de-slag-wiebel 6s ease-in-out 1.5s infinite}
+          @media (prefers-reduced-motion:reduce){.aan-de-slag{animation:none!important}}
+        `}</style>
+        <details className="aan-de-slag group mb-4 rounded-xl border border-[#2563eb]/30 bg-[#eff6ff] text-slate-900">
+          <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 [&::-webkit-details-marker]:hidden">
+            <span>
+              <span className="block font-semibold">Aan de slag</span>
+              <span className="block text-sm text-slate-700">{1 + (gaps.length === 0 ? 1 : 0)} van 3 klaar</span>
+            </span>
+            <ChevronDown className="size-5 shrink-0 transition group-open:rotate-180" aria-hidden />
+          </summary>
+          <ul className="divide-y border-t border-[#2563eb]/20">
+            <li>
+              <Link href="/dashboard/tarieven" className="flex items-center gap-3 px-4 py-3 text-sm">
+                <Check className="size-5 shrink-0 text-[#2563eb]" aria-hidden />
+                <span className="flex-1 text-slate-600 line-through">Je prijzen staan klaar</span>
+                <ArrowRight className="size-4 text-slate-500" aria-hidden />
+              </Link>
+            </li>
+            <li>
+              <Link href="/dashboard/embed" className="flex items-center gap-3 px-4 py-3 text-sm font-medium">
+                <Circle className="size-5 shrink-0 text-slate-400" aria-hidden />
+                <span className="flex-1">Zet de knop op je website</span>
+                <ArrowRight className="size-4 text-slate-500" aria-hidden />
+              </Link>
+            </li>
+            <li>
+              <Link href="/dashboard/instellingen" className="flex items-center gap-3 px-4 py-3 text-sm font-medium">
+                {gaps.length === 0 ? (
+                  <Check className="size-5 shrink-0 text-[#2563eb]" aria-hidden />
+                ) : (
+                  <Circle className="size-5 shrink-0 text-slate-400" aria-hidden />
+                )}
+                <span className="flex-1">
+                  Maak je gegevens af
+                  {gaps.length > 0 && <span className="block text-xs font-normal text-slate-600">{gaps.map((g) => g.label.replace(/ \(.*\)$/, "")).join(", ")}</span>}
+                </span>
+                <ArrowRight className="size-4 text-slate-500" aria-hidden />
+              </Link>
+            </li>
+          </ul>
+        </details>
+        </>
       )}
 
-      {gaps.length > 0 && (
+      {stats.total > 0 && gaps.length > 0 && (
         <Card className="mb-4 border-amber-300 bg-amber-50">
           <CardHeader>
             <CardTitle>Maak je gegevens af</CardTitle>
