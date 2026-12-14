@@ -552,7 +552,7 @@ export async function sendNewCompanyNotice(company: Company): Promise<{ sent: bo
     html: `<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;color:#0f172a;padding:24px 4px;border-top:4px solid #2563eb">
       <h1 style="font-size:20px;margin:0 0 16px">Nieuwe aanmelding</h1>
       <p style="font-size:14px"><strong>${esc(company.name)}</strong> · ${esc(company.email)}</p>
-      <p style="font-size:14px">Het bedrijf staat nog niet in de vergelijking. Keur het goed als het erin mag.</p>
+      <p style="font-size:14px">Dit bedrijf heeft zich zojuist aangemeld.</p>
       <p style="margin:20px 0"><a href="${esc(appUrl())}/dashboard" style="display:inline-block;background:#2563eb;color:#fff;text-decoration:none;font-weight:600;padding:12px 22px;border-radius:999px">Bekijk in Admin</a></p>
     </div>`,
   });

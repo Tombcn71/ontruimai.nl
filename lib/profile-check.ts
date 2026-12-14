@@ -4,7 +4,7 @@ export type ProfileGap = { key: string; label: string; href: string };
 
 const filled = (v: string | null | undefined) => !!v && v.trim().length > 0;
 
-/** Wat een ontruimer nog moet invullen voordat hij echt bij klanten kan staan. */
+/** Wat een ontruimer nog moet invullen voor offertes en facturen. */
 export function profileGaps(c: Company): ProfileGap[] {
   const gaps: ProfileGap[] = [];
   const settings = "/dashboard/instellingen";

@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, Inbox, Lock, Trophy, Wallet } from "lucide-react";
 import { requireCompany } from "@/lib/current-company";
+import { appUrl } from "@/lib/app-url";
+import { CopyBlock } from "./embed/copy-block";
 import { getLeadStats, listLeadsForCompany } from "@/lib/leads";
 import { isLeadLocked } from "@/lib/plans";
 import { profileGaps } from "@/lib/profile-check";
@@ -36,6 +38,9 @@ export default async function DashboardOverviewPage() {
   ]);
 
   const gaps = profileGaps(company);
+  const base = appUrl();
+  const loaderScript = `<script src="${base}/embed.js" async></script>`;
+  const popupLink = `${base}/widget/${company.id}?popup`;
 
   const kpis = [
     { label: "Boekingen totaal", value: String(stats.total), icon: Inbox },
@@ -48,12 +53,39 @@ export default async function DashboardOverviewPage() {
     <>
       <PageHeader title="Overzicht" description={`Welkom terug bij ${company.name}.`} />
 
+      {stats.total === 0 && (
+        <Card className="mb-4 border-[#2563eb]/40 bg-[#eff6ff]">
+          <CardHeader>
+            <CardTitle>Je prijzen staan klaar. Zet de knop op je website.</CardTitle>
+            <CardDescription className="text-slate-800">Dat zijn twee stappen, daarna kunnen klanten zelf een offerte aanvragen.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div className="space-y-2">
+              <p className="text-sm font-semibold">1. Plak deze regel in de header of footer van je site</p>
+              <CopyBlock code={loaderScript} />
+            </div>
+            <div className="space-y-2">
+              <p className="text-sm font-semibold">2. Zet deze link achter een knop</p>
+              <CopyBlock code={popupLink} />
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button asChild>
+                <a href={popupLink} target="_blank" rel="noopener noreferrer">Zo ziet je klant het</a>
+              </Button>
+              <Button asChild variant="outline">
+                <Link href="/dashboard/tarieven">Mijn prijzen bekijken</Link>
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      )}
+
       {gaps.length > 0 && (
         <Card className="mb-4 border-amber-300 bg-amber-50">
           <CardHeader>
             <CardTitle>Maak je gegevens af</CardTitle>
             <CardDescription className="text-slate-800">
-              Dit moet je nog invullen voordat je bij klanten kunt staan.
+              Dit heb je nodig voor je offertes en facturen.
             </CardDescription>
           </CardHeader>
           <CardContent>
