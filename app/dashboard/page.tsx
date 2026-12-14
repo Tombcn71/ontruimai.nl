@@ -57,16 +57,17 @@ export default async function DashboardOverviewPage() {
         <Card className="mb-4 border-[#2563eb]/40 bg-[#eff6ff]">
           <CardHeader>
             <CardTitle>Je prijzen staan klaar. Zet de knop op je website.</CardTitle>
-            <CardDescription className="text-slate-800">Dat zijn twee stappen, daarna kunnen klanten zelf een offerte aanvragen.</CardDescription>
+            <CardDescription className="text-slate-800">Eén link achter een knop, daarna kunnen klanten zelf een offerte aanvragen.</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <p className="text-sm font-semibold">1. Plak deze regel in de header of footer van je site</p>
-              <CopyBlock code={loaderScript} />
+              <p className="text-sm font-semibold">1. Zet deze link achter een knop op je site</p>
+              <CopyBlock code={popupLink} />
             </div>
             <div className="space-y-2">
-              <p className="text-sm font-semibold">2. Zet deze link achter een knop</p>
-              <CopyBlock code={popupLink} />
+              <p className="text-sm font-semibold">2. Optioneel: laat het openen als pop-up op je eigen site</p>
+              <p className="text-xs text-muted-foreground">Plak daarvoor ook deze regel in de header of footer van je site. Zonder deze regel opent de knop een schermvullende pagina.</p>
+              <CopyBlock code={loaderScript} />
             </div>
             <div className="flex flex-wrap gap-2">
               <Button asChild>
