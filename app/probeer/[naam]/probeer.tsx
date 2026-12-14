@@ -284,8 +284,11 @@ export function Probeer({
             <Button size="lg" className="h-12 w-full text-base" disabled={busy || nogNodig.length > 0 || missing > 0} onClick={aanmelden}>
               {busy ? "Even geduld…" : "Zet me op ontruimAI"}
             </Button>
-            {missing > 0 && <p className="text-center text-xs text-slate-700">Tik eerst alle kamers aan.</p>}
-            {nogNodig.length > 0 && <p className="text-center text-xs text-slate-700">Nog invullen: {nogNodig.join(", ")}.</p>}
+            {(nogNodig.length > 0 || missing > 0) && (
+              <p className="text-center text-sm font-semibold text-red-600" role="alert">
+                Nog nodig: {[...nogNodig, missing > 0 && `alle kamers aantikken (${data.rooms.length} van ${PROBEER_ROOMS.length})`].filter(Boolean).join(", ")}.
+              </p>
+            )}
           </div>
         ) : (
           <div className="flex flex-col items-center gap-3">
