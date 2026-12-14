@@ -17,18 +17,18 @@ export function WebsiteVisual() {
       </div>
       {/* Menubalk van de ontruimerssite */}
       <div className="flex items-center justify-between bg-white px-4 py-2.5 text-slate-900">
-        <span className="flex items-center gap-1.5 text-sm font-bold">
-          <Truck className="size-4 text-brand-600" /> Jouw Ontruimbedrijf
+        <span className="flex min-w-0 items-center gap-1.5 text-xs font-bold sm:text-sm">
+          <Truck className="size-4 shrink-0 text-brand-600" /> <span className="truncate">Jouw Ontruimbedrijf</span>
         </span>
-        <span className="flex items-center gap-4 text-xs text-slate-600">
+        <span className="flex shrink-0 items-center gap-4 text-[10px] text-slate-600 sm:text-xs">
           <span className="hidden gap-4 sm:flex">
             <span>Ontruimen</span>
             <span>Werkgebied</span>
             <span>Contact</span>
           </span>
           {/* Bellen kan gewoon nog: de AI-knop komt ernaast, niet in de plaats */}
-          <span className="inline-flex items-center gap-1.5 rounded-lg bg-brand-600 px-2.5 py-1 font-semibold text-white">
-            <Phone className="size-3" /> 06 12 34 56 78
+          <span className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-2 py-1 font-semibold whitespace-nowrap text-white sm:gap-1.5 sm:px-2.5">
+            <Phone className="size-2.5 sm:size-3" aria-hidden="true" /> 06 12 34 56 78
           </span>
         </span>
       </div>
