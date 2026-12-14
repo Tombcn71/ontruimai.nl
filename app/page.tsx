@@ -89,7 +89,7 @@ export default function HomePage() {
                 </span>
               </p>
             </div>
-            <div className="mx-auto mt-8 max-w-xl sm:mt-10 lg:max-w-2xl">
+            <div className="mx-auto mt-8 max-w-xl sm:mt-10 lg:max-w-xl">
               <WebsiteVisual />
             </div>
           </div>

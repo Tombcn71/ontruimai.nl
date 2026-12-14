@@ -36,8 +36,8 @@ export function WebsiteVisual() {
       <div className="relative h-72 sm:h-80">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
-          src="/voorbeeldwoningen/appartement/woonkamer.jpg"
-          alt="Een woonkamer die ontruimd moet worden."
+          src="/ontruimvoorbeeld.jpeg"
+          alt="Een lege, ontruimde woonkamer."
           className="absolute inset-0 size-full object-cover"
         />
         <div className="absolute inset-0 bg-linear-to-r from-slate-900/75 via-slate-900/40 to-transparent" />
