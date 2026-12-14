@@ -182,7 +182,10 @@ export type BusinessSuggestion = { placeId: string; name: string; detail: string
 /** Live suggesties (Autocomplete). Leeg bij een fout: de verhuizer kan dan gewoon zelf invullen. */
 export async function suggestBusinesses(input: string, sessionToken: string): Promise<BusinessSuggestion[]> {
   const key = process.env.GOOGLE_PLACES_API_KEY;
-  if (!key) return [];
+  if (!key) {
+    console.error("Places autocomplete: GOOGLE_PLACES_API_KEY ontbreekt");
+    return [];
+  }
   try {
     const res = await fetch("https://places.googleapis.com/v1/places:autocomplete", {
       method: "POST",
@@ -190,7 +193,10 @@ export async function suggestBusinesses(input: string, sessionToken: string): Pr
       body: JSON.stringify({ input, sessionToken, languageCode: "nl", includedRegionCodes: ["nl"] }),
       signal: AbortSignal.timeout(5000),
     });
-    if (!res.ok) return [];
+    if (!res.ok) {
+      console.error("Places autocomplete mislukt", res.status, (await res.text()).slice(0, 300));
+      return [];
+    }
     const data = (await res.json()) as {
       suggestions?: {
         placePrediction?: {
@@ -204,7 +210,8 @@ export async function suggestBusinesses(input: string, sessionToken: string): Pr
       const name = p?.structuredFormat?.mainText?.text;
       return p && name ? [{ placeId: p.placeId, name, detail: p.structuredFormat?.secondaryText?.text ?? "" }] : [];
     });
-  } catch {
+  } catch (err) {
+    console.error("Places autocomplete fout", err);
     return [];
   }
 }
