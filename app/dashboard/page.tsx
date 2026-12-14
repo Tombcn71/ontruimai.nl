@@ -4,6 +4,7 @@ import { ArrowRight, CalendarDays, Inbox, Lock, Trophy, Wallet } from "lucide-re
 import { requireCompany } from "@/lib/current-company";
 import { appUrl } from "@/lib/app-url";
 import { CopyBlock } from "./embed/copy-block";
+import { widgetButtonHtml } from "@/lib/widget-button";
 import { getLeadStats, listLeadsForCompany } from "@/lib/leads";
 import { isLeadLocked } from "@/lib/plans";
 import { profileGaps } from "@/lib/profile-check";
@@ -39,8 +40,8 @@ export default async function DashboardOverviewPage() {
 
   const gaps = profileGaps(company);
   const base = appUrl();
-  const loaderScript = `<script src="${base}/embed.js" async></script>`;
   const popupLink = `${base}/widget/${company.id}?popup`;
+  const buttonHtml = widgetButtonHtml(popupLink, company.primaryColor);
 
   const kpis = [
     { label: "Boekingen totaal", value: String(stats.total), icon: Inbox },
@@ -61,13 +62,14 @@ export default async function DashboardOverviewPage() {
           </CardHeader>
           <CardContent className="space-y-4">
             <div className="space-y-2">
-              <p className="text-sm font-semibold">1. Zet deze link achter een knop op je site</p>
+              <p className="text-sm font-semibold">Zet deze link achter een knop op je site</p>
               <CopyBlock code={popupLink} />
             </div>
             <div className="space-y-2">
-              <p className="text-sm font-semibold">2. Optioneel: laat het openen als pop-up op je eigen site</p>
-              <p className="text-xs text-muted-foreground">Plak daarvoor ook deze regel in de header of footer van je site. Zonder deze regel opent de knop een schermvullende pagina.</p>
-              <CopyBlock code={loaderScript} />
+              <p className="text-sm font-semibold">Of plak een kant-en-klare knop (met icoontje) in je site</p>
+              <div dangerouslySetInnerHTML={{ __html: buttonHtml }} />
+              <CopyBlock code={buttonHtml} />
+              <p className="text-xs text-muted-foreground">Plak dit als &ldquo;HTML&rdquo; of &ldquo;Aangepaste code&rdquo; op de plek waar de knop moet komen.</p>
             </div>
             <div className="flex flex-wrap gap-2">
               <Button asChild>
