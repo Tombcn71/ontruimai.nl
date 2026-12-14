@@ -91,22 +91,24 @@ export async function applyProbeer(company: Company): Promise<Company> {
  */
 export async function organisatieUitProbeer(userId: string): Promise<string | null> {
   try {
-    const slug = (await cookies()).get(PROBEER_COOKIE)?.value;
-    if (!slug || !validProbeerSlug(slug)) return null;
-    const [row] = await db.select().from(onboardings).where(eq(onboardings.slug, slug)).limit(1);
-    if (!row || row.companyId) return null;
-    const { name } = cleanProbeerData(row.data);
-    if (!name) return null;
-
     const client = await clerkClient();
     const { data } = await client.users.getOrganizationMembershipList({ userId });
     // Al lid van meer dan één: zelf laten kiezen. Precies één: die activeren (niet nog een aanmaken).
     if (data.length > 1) return null;
     if (data.length === 1) return data[0].organization.id;
-    const org = await client.organizations.createOrganization({ name, createdBy: userId });
+
+    // Nog geen organisatie: bedrijfsnaam van de probeerpagina, anders een nette standaardnaam
+    // (aanpasbaar in het dashboard). Zo krijgt niemand het Clerk-scherm "Stel je organisatie in".
+    let name = "";
+    const slug = (await cookies()).get(PROBEER_COOKIE)?.value;
+    if (slug && validProbeerSlug(slug)) {
+      const [row] = await db.select().from(onboardings).where(eq(onboardings.slug, slug)).limit(1);
+      if (row && !row.companyId) name = cleanProbeerData(row.data).name;
+    }
+    const org = await client.organizations.createOrganization({ name: name || "Mijn bedrijf", createdBy: userId });
     return org.id;
   } catch (err) {
-    console.error("Organisatie uit probeerpagina aanmaken mislukt", err);
+    console.error("Organisatie aanmaken mislukt", err);
     return null;
   }
 }
