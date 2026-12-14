@@ -417,3 +417,23 @@ export function clearanceTariffs(
 ): ClearanceTariffs {
   return { ...CLEARANCE_TARIFF_DEFAULTS, ...(company.ontruimenTariffs ?? {}) };
 }
+
+/**
+ * Voorbeeldprijs van een ontruiming (incl. btw) voor een inboedel van `volumeM3`, zoals de echte
+ * offerte hem uitrekent: basis (voorrijkosten + mankracht), afvoer per rit en de schuif.
+ * Voor de voorbeeldprijzen onder de schuif (dashboard en probeerpagina).
+ */
+export function clearanceExampleCents(
+  company: Parameters<typeof calculatePrice>[0] & Pick<Company, "ontruimenTariffs">,
+  volumeM3: number,
+): number {
+  const base = calculatePrice(company, {
+    inventory: [{ name: "Inboedel", quantity: 1, volumeM3, category: "meubel" }],
+    distanceKm: 0,
+    options: { packing: false, assembly: false, boxes: false, storageMonths: 0 },
+  });
+  const factor = Math.min(1.5, Math.max(0.5, Number(company.priceFactor) || 1));
+  const haul = Math.round(base.trips * clearanceTariffs(company).haulPerTripCents * factor);
+  const subtotal = base.subtotalCents + haul;
+  return subtotal + Math.round(subtotal * Number(company.vatRate));
+}

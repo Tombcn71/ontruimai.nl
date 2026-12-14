@@ -2,7 +2,7 @@
 
 import { createContext, useActionState, useContext, useState } from "react";
 import { Minus, Plus } from "lucide-react";
-import { calculatePrice } from "@/lib/pricing";
+import { calculatePrice, clearanceExampleCents } from "@/lib/pricing";
 import { updateTariffs, type TariffFormState } from "./actions";
 import type { Company } from "@/lib/db";
 import { CLEARANCE_TARIFF_DEFAULTS } from "@/lib/db/schema";
@@ -620,14 +620,17 @@ export function TariffForm({
   const factor = 1 + pct / 100;
   const prijzen = voorbeelden.map((v) => ({
     ...v,
-    totalCents: calculatePrice(
-      { ...live, priceFactor: factor.toFixed(2) },
-      {
-        inventory: [{ name: "Inboedel", quantity: 1, volumeM3: v.m3, category: "meubel" }],
-        distanceKm: 15,
-        options: { packing: false, assembly: false, boxes: false, storageMonths: 0 },
-      },
-    ).totalCents,
+    totalCents:
+      serviceType === "ontruimen"
+        ? clearanceExampleCents({ ...live, priceFactor: factor.toFixed(2) }, v.m3)
+        : calculatePrice(
+            { ...live, priceFactor: factor.toFixed(2) },
+            {
+              inventory: [{ name: "Inboedel", quantity: 1, volumeM3: v.m3, category: "meubel" }],
+              distanceKm: 15,
+              options: { packing: false, assembly: false, boxes: false, storageMonths: 0 },
+            },
+          ).totalCents,
   }));
 
   return (

@@ -10,6 +10,7 @@ import {
 import { seatLimit, type PlanId } from "@/lib/plans";
 import { slugify } from "@/lib/slug";
 import { sendNewCompanyNotice } from "@/lib/email";
+import { applyProbeer } from "@/lib/probeer-db";
 import type { SubscriptionStatus } from "@/lib/stripe";
 
 export async function getCompanyByOrgId(clerkOrgId: string): Promise<Company | null> {
@@ -71,7 +72,8 @@ export async function getOrCreateCompany(input: {
     .returning();
 
   if (created) {
-    const company = created;
+    // Gegevens van de probeerpagina (/probeer/<naam>) overnemen, als de ontruimer daarvandaan komt.
+    const company = await applyProbeer(created);
     await syncSeatLimit(company);
     // Seintje aan ontruimAI: nieuwe aanmelding om goed te keuren (Admin → Verhuizers). Niet fataal.
     await sendNewCompanyNotice(company).catch(() => {});
