@@ -116,7 +116,7 @@ export function DemoSpeler({
                 Jij rijdt alleen nog naar <span className="text-[#93c5fd]">klussen</span>, niet naar leads.
               </p>
               <a
-                href={`https://wa.me/31684168227?text=${encodeURIComponent("Ja, app me hoe ik meedoe.")}`}
+                href={`https://wa.me/31684168227?text=${encodeURIComponent("Hoi Tom, ik zag de video van ontruimAI. Stuur je me het voorbeeld hoe ik binnen een paar minuten mee kan doen?")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("Demo WhatsApp", { from })}
