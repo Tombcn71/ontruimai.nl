@@ -1,8 +1,12 @@
 const hoi = (naam: string | null) => `Hoi${naam?.trim() ? ` ${naam.trim()}` : ""}`;
 
-/** Openingsbericht voor WhatsApp. Zonder contactnaam begint het met "Hoi,". */
-export const whatsappOpening = (naam: string | null) =>
-  `${hoi(naam)}, ik zag dat jullie nog geen directe offerte op de website hebben. Met ontruimAI krijgt jouw klant binnen 1 minuut een prijs, op je eigen site, via foto's en AI. Collega-ontruimers beginnen er nu mee. Zal ik je een korte demo sturen?`;
+/** Openingsbericht voor WhatsApp. Zonder contactnaam begint het met "Hoi,"; zonder plaats staat er geen plaats in. */
+export const whatsappOpening = (naam: string | null, plaats?: string | null) =>
+  `${hoi(naam)}, ik zag je site voor ontruimingen${plaats?.trim() ? ` in ${plaats.trim()}` : ""}. Bezoekers moeten nu nog bellen of mailen voor een prijs.
+
+Met onze AI-knop op je eigen site uploaden klanten foto's en krijgen ze binnen 1 minuut jouw richtprijs — zodat jij alleen nog rijdt voor serieuze klussen. Zal ik je een filmpje van 45 sec sturen hoe dat werkt?
+
+Groet, Tom van ontruimAI`;
 
 /** Zelfde boodschap per mail, met onderwerp. */
 export const mailOpening = (naam: string | null, bedrijf: string) => ({

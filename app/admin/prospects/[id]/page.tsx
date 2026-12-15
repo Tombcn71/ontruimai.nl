@@ -88,7 +88,7 @@ export default async function ProspectPage({ params }: PageProps<"/admin/prospec
           </form>
           <div className="flex flex-wrap gap-2">
             {waNumber && !p.whatsappSentAt && (
-              <WaButton id={p.id} number={waNumber} text={whatsappOpening(p.contactName)} />
+              <WaButton id={p.id} number={waNumber} text={whatsappOpening(p.contactName, p.city)} />
             )}
             {!waNumber && p.email && !p.whatsappSentAt && <MailButton id={p.id} email={p.email} />}
             {p.website && (
@@ -112,7 +112,7 @@ export default async function ProspectPage({ params }: PageProps<"/admin/prospec
       <details className="rounded-xl border bg-card p-4">
         <summary className="cursor-pointer font-medium">Bericht</summary>
         <div className="mt-3 space-y-3">
-          <WhatsappMessages id={p.id} waNumber={waNumber} text={whatsappOpening(p.contactName)} replied={!!p.whatsappRepliedAt} />
+          <WhatsappMessages id={p.id} waNumber={waNumber} text={whatsappOpening(p.contactName, p.city)} replied={!!p.whatsappRepliedAt} />
         </div>
       </details>
 

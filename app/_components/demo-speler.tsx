@@ -116,14 +116,14 @@ export function DemoSpeler({
                 Jij rijdt alleen nog naar <span className="text-[#93c5fd]">klussen</span>, niet naar leads.
               </p>
               <a
-                href={`https://wa.me/31684168227?text=${encodeURIComponent("Ja, app me meer.")}`}
+                href={`https://wa.me/31684168227?text=${encodeURIComponent("Ja, app me hoe ik meedoe.")}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => track("Demo WhatsApp", { from })}
                 className="inline-flex items-center gap-2.5 rounded-xl bg-[#2563eb] px-7 py-4 text-lg font-semibold text-white transition hover:bg-[#1d4ed8]"
               >
                 <WhatsAppIcoon className="size-6" />
-                Ja, app me meer
+                Ja, app me hoe ik meedoe
               </a>
               <button
                 type="button"

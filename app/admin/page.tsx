@@ -86,7 +86,7 @@ export default async function CrmPage() {
               )}
               <StageBadge stage={p.stage} />
               {p.stage === "nieuw" && hasWa(p.whatsapp) && (
-                <WaButton id={p.id} number={p.whatsapp!} text={whatsappOpening(p.contactName)} />
+                <WaButton id={p.id} number={p.whatsapp!} text={whatsappOpening(p.contactName, p.city)} />
               )}
               {p.stage === "nieuw" && !hasWa(p.whatsapp) && p.email && <MailButton id={p.id} email={p.email} />}
             </div>
