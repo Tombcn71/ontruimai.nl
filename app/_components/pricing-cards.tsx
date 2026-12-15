@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { ScanInfo } from "@/app/_components/scan-info";
 import {
-  CHANNEL_FEATURES,
   PLANS,
   PLAN_ORDER,
   yearlyPerMonthEuros,
@@ -16,7 +15,7 @@ import {
 // Teksten per plan; aantallen (gebruikers, scans, prijzen) komen uit `lib/plans.ts`.
 const PLAN_TAGLINE: Record<PlanId, string> = {
   basic: "Voor de zelfstandige ontruimer, alleen of met z'n tweeën.",
-  pro: "Voor ontruimingsbedrijven met personeel en een kantoor of planner.",
+  pro: "Voor groeiende ontruimingsbedrijven met personeel, busjes of een planner.",
   premium: "Meer gebruikers of meer scans nodig? We maken een pakket dat bij je past.",
 };
 
@@ -27,21 +26,30 @@ type Feature = {
   scanInfo?: boolean;
 };
 
-/** Zelfde lijst in elk pakket; het enige verschil is het aantal scans per maand. */
+/** Basic: de volledige lijst. Pro: "Alles uit Basic, plus" en wat erbij komt. Het aantal scans komt uit `lib/plans.ts`. */
 function planFeatures(plan: Plan): Feature[] {
-  const scans: Feature =
-    {
-      text: `${plan.scans === null ? "Onbeperkt" : plan.scans.toLocaleString("nl-NL")} inboedelscans per maand${plan.fairUse ? " (fair use)" : ""}`,
-      highlight: true,
-      scanInfo: true,
-    };
+  const scans: Feature = {
+    text: `${plan.scans === null ? "Onbeperkt" : plan.scans.toLocaleString("nl-NL")} inboedelscans per maand${plan.fairUse ? " (fair use)" : ""}`,
+    highlight: true,
+    scanInfo: true,
+  };
+  if (plan.id === "pro") {
+    return [
+      scans,
+      { text: "Alles uit Basic, plus:" },
+      { text: "Meerdere gebruikers / teamaccounts (voor planner, uitvoerders of kantoor)" },
+      { text: "Overzichtelijke planning en statusbeheer van aanvragen, offertes en facturen" },
+      { text: "Prioriteit bij support en snellere opvolging" },
+    ];
+  }
   return [
     scans,
-    ...CHANNEL_FEATURES.map((text) => ({ text })),
-    { text: "Offerte direct naar je klant en in je mailbox" },
-    { text: "Dashboard met al je aanvragen, foto's en inboedellijsten" },
-    { text: "White-label: je eigen bedrijfsnaam en huisstijlkleur" },
-    { text: "Tarieven volledig instelbaar: m³, km en toeslagen" },
+    { text: "Widget op je eigen website (in 5 minuten live)" },
+    { text: "Complete offertes en automatische facturen vanuit één dashboard" },
+    { text: "Offerte direct naar je klant én in jouw mailbox" },
+    { text: "Dashboard met aanvragen, foto's en inboedellijsten" },
+    { text: "White-label: eigen bedrijfsnaam en huisstijlkleur" },
+    { text: "Tarieven volledig instelbaar (m³, km en toeslagen)" },
     { text: "Automatische herinnering bij openstaande offertes" },
     { text: "Automatisch reviewverzoek na de ontruiming" },
   ];
@@ -78,6 +86,9 @@ export function PricingCards() {
 
   return (
     <>
+      <p className="mx-auto mt-6 max-w-2xl text-center text-lg font-medium text-balance">
+        Eén bespaarde bezichtiging of één extra klus per maand en je hebt de kosten van ontruimAI er al ruim uit.
+      </p>
       {showPrices && (
       <div className="mt-8 flex justify-center">
         <div
