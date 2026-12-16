@@ -193,7 +193,7 @@ function bookButton(d: QuoteData): string {
 function bookButtonHtml(company: Company, acceptUrl: string): string {
   return `<div style="margin:24px 0;text-align:center">
     ${brandButton(company, acceptUrl, "Bekijk je offerte online")}
-    <p style="font-size:12px;color:#64748b;margin:12px 0 0">Daar kun je akkoord geven en de offerte als pdf downloaden. Mocht je nog vragen hebben, neem dan gerust contact met ons op.</p>
+    <p style="font-size:12px;color:#64748b;margin:12px 0 0">Daar kun je akkoord geven, de offerte als pdf downloaden en delen met je familie.</p>
   </div>`;
 }
 
