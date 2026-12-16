@@ -175,7 +175,6 @@ function customerEmailHtml(d: QuoteData, banner = "", footer = ""): string {
     return plainMail([
       `Beste ${esc(d.customer.name)},`,
       `Bedankt voor je aanvraag bij ${esc(d.company.name)}. Je prijsindicatie is ${formatEuroCents(d.totalCents)} incl. btw.`,
-      ...(d.acceptUrl ? [`Je offerte bekijk je hier: ${esc(d.acceptUrl)}`] : []),
       `${esc(d.company.name)} neemt binnenkort contact met je op.`,
       `Met vriendelijke groet,<br>${esc(d.company.name)}`,
     ]);
