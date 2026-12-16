@@ -165,7 +165,21 @@ function inventoryBlock(d: QuoteData): string {
   </table>`;
 }
 
+/** TEST: klantmails als kale tekst, zonder opmaak. Gewone versie staat op branch gewone-mail. */
+function plainMail(lines: string[]): string {
+  return lines.map((l) => `<p>${l}</p>`).join("\n");
+}
+
 function customerEmailHtml(d: QuoteData, banner = "", footer = ""): string {
+  if (!banner && !footer) {
+    return plainMail([
+      `Beste ${esc(d.customer.name)},`,
+      `Bedankt voor je aanvraag bij ${esc(d.company.name)}. Je prijsindicatie is ${formatEuroCents(d.totalCents)} incl. btw.`,
+      ...(d.acceptUrl ? [`Je offerte bekijk je hier: ${esc(d.acceptUrl)}`] : []),
+      `${esc(d.company.name)} neemt binnenkort contact met je op.`,
+      `Met vriendelijke groet,<br>${esc(d.company.name)}`,
+    ]);
+  }
   return baseLayout(
     d.company,
     `${banner}<h1 style="font-size:20px">Je offerte staat klaar</h1>
@@ -400,15 +414,11 @@ export async function sendBookingConfirmation(input: {
       to: input.customerEmail,
       replyTo: c.email,
       subject: `Je boekingsverzoek is ontvangen — ${c.name}`,
-      html: baseLayout(
-        c,
-        `<h1 style="font-size:20px">Je boekingsverzoek is ontvangen</h1>
-         <p style="font-size:14px">Beste ${esc(input.customerName)},</p>
-         <p style="font-size:14px">Bedankt! ${esc(c.name)} heeft je verzoek ontvangen om je ${what} te boeken${when} (${formatEuroCents(input.totalCents)} incl. btw). We nemen binnenkort contact met je op om de datum en de details definitief te maken.</p>
-         ${addressRows ? `<table style="font-size:14px;margin:16px 0">${addressRows}</table>` : ""}
-         <p style="font-size:14px">${contact}</p>
-         ${signatureBlock(c)}`,
-      ),
+      html: plainMail([
+        `Beste ${esc(input.customerName)},`,
+        `Bedankt! ${esc(c.name)} heeft je verzoek ontvangen om je ${what} te boeken${when} (${formatEuroCents(input.totalCents)} incl. btw). We nemen binnenkort contact met je op.`,
+        `Met vriendelijke groet,<br>${esc(c.name)}`,
+      ]),
     });
     return { sent: true };
   } catch {
