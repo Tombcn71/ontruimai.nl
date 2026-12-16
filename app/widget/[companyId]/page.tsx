@@ -76,10 +76,6 @@ export default async function WidgetPage({
   if (!standalone) return widget;
 
   // Directe link: exact dezelfde weergave als de demo — fullscreen, van boven tot onder.
-  // Gecentreerde app-kolom; op telefoons is dat de volle breedte.
-  return (
-    <div className="mx-auto w-full max-w-md bg-white sm:shadow-xl sm:ring-1 sm:ring-slate-200">
-      {widget}
-    </div>
-  );
+  // Volle breedte, ook op de computer (geen smalle kolom meer); telefoon ongewijzigd.
+  return <div className="w-full bg-white">{widget}</div>;
 }
